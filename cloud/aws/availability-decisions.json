@@ -89,9 +89,10 @@
       },
       "verified_on": "2026-11-15",
       "sources": [
-        "https://aws.amazon.com/dash-cart/?did=ap_card&trk=ap_card"
+        "https://aws.amazon.com/dash-cart/?did=ap_card&trk=ap_card",
+        "https://aws.amazon.com/blogs/industries/amazon-fresh-saves-shoppers-time-and-drives-satisfaction-with-dash-cart/"
       ],
-      "scope": "物理デバイスの販売国・対応デスクトップサービスはAWSリージョンの提供とは別。"
+      "scope": "第4段（#16）の固定IDに対する2026-11-30追補。方針b：公開の公式Docs・FAQ・発表を確認し、地域表の内部APIは使用しない。対象外は各次元の理由と範囲に限り、地域の例外・物理端末の販売国・接続先サービスを分ける。公式記載なしは列挙資料内の照会結果で、条件不要・不提供の断定ではない。部分的な追補で従来の根拠の期限を延長しないため、既存行のverified_onは維持する。"
     },
     {
       "type": "product",
@@ -214,8 +215,8 @@
         "tokyo": "対象外（物理端末）",
         "osaka": "対象外（物理端末）",
         "new_customers": "確認済み",
-        "support_plan": "未確認",
-        "commitment": "未確認",
+        "support_plan": "公式記載なし",
+        "commitment": "公式記載なし",
         "sales_channel": "確認済み"
       },
       "verified_on": "2026-11-15",
@@ -223,7 +224,7 @@
         "https://docs.aws.amazon.com/workspaces-thin-client/latest/ug/workspacesthinclient-end-of-support.html",
         "https://aws.amazon.com/workspaces/thin-client/pricing/"
       ],
-      "scope": "公式文書に2026-03-31と2026-04-20の新規受付停止日に関する表記差あり。物理端末の販売地域をAWSリージョン対応と同一視しない。 sales_channelは追加のAWS公式料金・購入経路ページから確認。"
+      "scope": "第4段（#16）の固定IDに対する2026-11-30追補。方針b：公開の公式Docs・FAQ・発表を確認し、地域表の内部APIは使用しない。対象外は各次元の理由と範囲に限り、地域の例外・物理端末の販売国・接続先サービスを分ける。公式記載なしは列挙資料内の照会結果で、条件不要・不提供の断定ではない。部分的な追補で従来の根拠の期限を延長しないため、既存行のverified_onは維持する。"
     },
     {
       "type": "product",
@@ -249,17 +250,22 @@
       "key": "aws-artifact",
       "name": "AWS Artifact",
       "status": {
-        "phase": "未確認",
+        "phase": "公式記載なし",
         "tokyo": "未確認",
         "osaka": "未確認",
-        "new_customers": "未確認",
-        "support_plan": "未確認",
+        "new_customers": "確認済み",
+        "support_plan": "公式記載なし",
         "commitment": "未確認",
-        "sales_channel": "未確認"
+        "sales_channel": "公式記載なし"
       },
-      "verified_on": null,
-      "sources": [],
-      "scope": "未調査。AWS公式Products／General Referenceの目録掲載のみからはGAや新規受付を判断しない。"
+      "verified_on": "2026-11-30",
+      "sources": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/getting-started.html",
+        "https://aws.amazon.com/artifact/faq/",
+        "https://docs.aws.amazon.com/artifact/latest/ug/using-service-linked-roles.html"
+      ],
+      "scope": "第4段（#16）の固定IDに対する2026-11-30追補。方針b：公開の公式Docs・FAQ・発表を確認し、地域表の内部APIは使用しない。対象外は各次元の理由と範囲に限り、地域の例外・物理端末の販売国・接続先サービスを分ける。公式記載なしは列挙資料内の照会結果で、条件不要・不提供の断定ではない。部分的な追補で従来の根拠の期限を延長しないため、既存行のverified_onは維持する。"
     },
     {
       "type": "product",
@@ -414,19 +420,21 @@
       "key": "aws-elemental-appliances-software",
       "name": "AWS Elemental Appliances & Software",
       "status": {
-        "phase": "未確認",
+        "phase": "公式記載なし",
         "tokyo": "対象外（物理端末）",
         "osaka": "対象外（物理端末）",
         "new_customers": "未確認",
         "support_plan": "未確認",
         "commitment": "未確認",
-        "sales_channel": "未確認"
+        "sales_channel": "公式記載なし"
       },
       "verified_on": "2026-11-15",
       "sources": [
-        "https://aws.amazon.com/elemental-appliances-software/?did=ap_card&trk=ap_card"
+        "https://aws.amazon.com/elemental-appliances-software/?did=ap_card&trk=ap_card",
+        "https://aws.amazon.com/elemental-appliances-software/",
+        "https://aws.amazon.com/legal/elemental-appliances-software-service-plan/"
       ],
-      "scope": "物理デバイスの販売国・対応デスクトップサービスはAWSリージョンの提供とは別。"
+      "scope": "第4段（#16）の固定IDに対する2026-11-30追補。方針b：公開の公式Docs・FAQ・発表を確認し、地域表の内部APIは使用しない。対象外は各次元の理由と範囲に限り、地域の例外・物理端末の販売国・接続先サービスを分ける。公式記載なしは列挙資料内の照会結果で、条件不要・不提供の断定ではない。部分的な追補で従来の根拠の期限を延長しないため、既存行のverified_onは維持する。"
     },
     {
       "type": "product",
@@ -462,9 +470,11 @@
       },
       "verified_on": "2026-11-15",
       "sources": [
-        "https://aws.amazon.com/iotbutton/?did=ap_card&trk=ap_card"
+        "https://aws.amazon.com/iotbutton/?did=ap_card&trk=ap_card",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/internet-of-things-services.html",
+        "https://aws.amazon.com/blogs/aws/introducing-the-aws-iot-button-enterprise-program/"
       ],
-      "scope": "物理デバイスの販売国・対応デスクトップサービスはAWSリージョンの提供とは別。"
+      "scope": "第4段（#16）の固定IDに対する2026-11-30追補。方針b：公開の公式Docs・FAQ・発表を確認し、地域表の内部APIは使用しない。対象外は各次元の理由と範囲に限り、地域の例外・物理端末の販売国・接続先サービスを分ける。公式記載なしは列挙資料内の照会結果で、条件不要・不提供の断定ではない。部分的な追補で従来の根拠の期限を延長しないため、既存行のverified_onは維持する。"
     },
     {
       "type": "product",
@@ -508,17 +518,22 @@
       "key": "aws-service-management-connector",
       "name": "AWS Service Management Connector",
       "status": {
-        "phase": "未確認",
+        "phase": "確認済み",
         "tokyo": "未確認",
         "osaka": "未確認",
-        "new_customers": "未確認",
-        "support_plan": "未確認",
-        "commitment": "未確認",
-        "sales_channel": "未確認"
+        "new_customers": "確認済み",
+        "support_plan": "確認済み",
+        "commitment": "公式記載なし",
+        "sales_channel": "公式記載なし"
       },
-      "verified_on": null,
-      "sources": [],
-      "scope": "未調査。AWS公式Products／General Referenceの目録掲載のみからはGAや新規受付を判断しない。"
+      "verified_on": "2026-11-30",
+      "sources": [
+        "https://docs.aws.amazon.com/smc/latest/ag/smc-end-of-support.html",
+        "https://docs.aws.amazon.com/smc/latest/ag/overview.html",
+        "https://aws.amazon.com/service-management-connector/faqs/",
+        "https://docs.aws.amazon.com/smc/latest/ag/aws-prereqs.html"
+      ],
+      "scope": "第4段（#16）の固定IDに対する2026-11-30追補。方針b：公開の公式Docs・FAQ・発表を確認し、地域表の内部APIは使用しない。対象外は各次元の理由と範囲に限り、地域の例外・物理端末の販売国・接続先サービスを分ける。公式記載なしは列挙資料内の照会結果で、条件不要・不提供の断定ではない。部分的な追補で従来の根拠の期限を延長しないため、既存行のverified_onは維持する。"
     },
     {
       "type": "product",
@@ -2029,12 +2044,12 @@
       "name": "Amazon Glacier",
       "status": {
         "phase": "確認済み",
-        "tokyo": "未確認",
-        "osaka": "未確認",
+        "tokyo": "確認済み",
+        "osaka": "確認済み",
         "new_customers": "確認済み",
-        "support_plan": "未確認",
-        "commitment": "未確認",
-        "sales_channel": "未確認"
+        "support_plan": "公式記載なし",
+        "commitment": "公式記載なし",
+        "sales_channel": "公式記載なし"
       },
       "verified_on": "2026-11-15",
       "sources": [
@@ -2043,9 +2058,12 @@
         "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html",
         "https://aws.amazon.com/solutions/guidance/data-transfer-from-amazon-s3-glacier-vaults-to-amazon-s3/",
         "https://docs.aws.amazon.com/solutions/data-transfer-from-amazon-s3-glacier-vaults-to-amazon-s3/",
-        "https://docs.aws.amazon.com/solutions/latest/data-transfer-from-amazon-s3-glacier-vaults-to-amazon-s3/overview.html"
+        "https://docs.aws.amazon.com/solutions/latest/data-transfer-from-amazon-s3-glacier-vaults-to-amazon-s3/overview.html",
+        "https://aws.amazon.com/blogs/aws/amazon-glacier-offsite-archival-storage-for-one-penny-per-gb-per-month/",
+        "https://docs.aws.amazon.com/general/latest/gr/s3glacier.html",
+        "https://aws.amazon.com/jp/blogs/news/aws-asia-pacific-osaka-region-now-open-to-all-with-three-azs-more-services/"
       ],
-      "scope": "Pricingと公式MaintenanceのGlacier Direct行が同じvault移行ガイドを参照するため台帳上で対応付ける。正式改称の断定ではない。Developer Guideと移行ガイドはvault型とS3ストレージクラスを区別する。 旧vault APIのみ。Pricingで新規受付停止日と既存データの継続アクセスを確認し、Developer Guide PDF p.xおよび移行ガイドでS3ストレージクラスとの違いを確認。公式Maintenance行のResourcesの参照先を照合。東京・大阪、サポートプラン、事前契約、購入経路の提供条件は未確認。"
+      "scope": "旧vault APIのみ。Pricingで新規受付停止日と既存データの継続アクセスを確認し、Developer Guide PDF p.xおよび移行ガイドでS3ストレージクラスとの違いを確認。公式Maintenance行のResourcesの参照先を照合。地域・追加条件は今回のdimension_evidenceを参照。 第4段（#16）の固定IDに対する2026-11-30追補。方針b：公開の公式Docs・FAQ・発表を確認し、地域表の内部APIは使用しない。対象外は各次元の理由と範囲に限り、地域の例外・物理端末の販売国・接続先サービスを分ける。公式記載なしは列挙資料内の照会結果で、条件不要・不提供の断定ではない。部分的な追補で従来の根拠の期限を延長しないため、既存行のverified_onは維持する。"
     },
     {
       "type": "reference",
@@ -2069,17 +2087,23 @@
       "key": "AWS Sign-In",
       "name": "AWS Sign-In",
       "status": {
-        "phase": "未確認",
-        "tokyo": "未確認",
-        "osaka": "未確認",
-        "new_customers": "未確認",
-        "support_plan": "未確認",
-        "commitment": "未確認",
-        "sales_channel": "未確認"
+        "phase": "公式記載なし",
+        "tokyo": "確認済み",
+        "osaka": "確認済み",
+        "new_customers": "確認済み",
+        "support_plan": "公式記載なし",
+        "commitment": "公式記載なし",
+        "sales_channel": "公式記載なし"
       },
-      "verified_on": null,
-      "sources": [],
-      "scope": "未調査。AWS公式Products／General Referenceの目録掲載のみからはGAや新規受付を判断しない。"
+      "verified_on": "2026-11-30",
+      "sources": [
+        "https://docs.aws.amazon.com/signin/latest/userguide/what-is-sign-in.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_sign-in.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/disaster-recovery-resiliency.html",
+        "https://docs.aws.amazon.com/general/latest/gr/signin-service.html",
+        "https://docs.aws.amazon.com/signin/latest/userguide/oauth-sign-in-overview.html"
+      ],
+      "scope": "第4段（#16）の固定IDに対する2026-11-30追補。方針b：公開の公式Docs・FAQ・発表を確認し、地域表の内部APIは使用しない。対象外は各次元の理由と範囲に限り、地域の例外・物理端末の販売国・接続先サービスを分ける。公式記載なしは列挙資料内の照会結果で、条件不要・不提供の断定ではない。部分的な追補で従来の根拠の期限を延長しないため、既存行のverified_onは維持する。"
     },
     {
       "type": "reference",
@@ -2113,17 +2137,22 @@
       "key": "AWS STS",
       "name": "AWS STS",
       "status": {
-        "phase": "未確認",
-        "tokyo": "未確認",
-        "osaka": "未確認",
-        "new_customers": "未確認",
-        "support_plan": "未確認",
-        "commitment": "未確認",
-        "sales_channel": "未確認"
+        "phase": "公式記載なし",
+        "tokyo": "確認済み",
+        "osaka": "確認済み",
+        "new_customers": "公式記載なし",
+        "support_plan": "公式記載なし",
+        "commitment": "公式記載なし",
+        "sales_channel": "公式記載なし"
       },
-      "verified_on": null,
-      "sources": [],
-      "scope": "未調査。AWS公式Products／General Referenceの目録掲載のみからはGAや新規受付を判断しない。"
+      "verified_on": "2026-11-30",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_region-endpoints.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/disaster-recovery-resiliency.html",
+        "https://aws.amazon.com/iam/faqs/"
+      ],
+      "scope": "第4段（#16）の固定IDに対する2026-11-30追補。方針b：公開の公式Docs・FAQ・発表を確認し、地域表の内部APIは使用しない。対象外は各次元の理由と範囲に限り、地域の例外・物理端末の販売国・接続先サービスを分ける。公式記載なしは列挙資料内の照会結果で、条件不要・不提供の断定ではない。部分的な追補で従来の根拠の期限を延長しないため、既存行のverified_onは維持する。"
     },
     {
       "type": "reference",

@@ -20,6 +20,16 @@
 
 料金の単価や月額はコピーペーストせず、[availability-evidence.json](availability-evidence.json)の`pricing_url`へリンク。最低従量課金の存在だけから事前契約／コミットメントを推定しません。一方、公式資料が最低利用量へのコミットメントの有無を明示している場合は、個別の書面契約に限らず `commitment` 次元で判定します。Kinesis Data Streamsでは、[公式FAQ](https://aws.amazon.com/kinesis/data-streams/faqs/)がOn-demand Standardのアカウント単位の最低スループットコミットメント不要と、On-demand Advantageのアカウント・AWSリージョン単位の最低スループットコミットメントありを明記しています（2026-11-30確認）。容量モードごとの適用範囲を保持し、料金の数値や最低利用期間は転載せず出典を参照します。
 
+## 地域の対象外と例外（第4段、2026-11-30）
+
+地域根拠は[親Issueの方針b](https://github.com/KoroKumagai/knowledge/issues/11#issuecomment-7277922570)に従い、公開されている公式Docs・FAQ・発表で直接根拠を探します。Capabilities by Regionの内部APIは根拠に使いません。地域対象外を他の5次元へ一括適用せず、直接根拠が不足する場合は未確認と理由を残します。
+
+- **STS**：[地域・有効化Docs](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_region-endpoints.html)と[耐障害性Docs](https://docs.aws.amazon.com/IAM/latest/UserGuide/disaster-recovery-resiliency.html)に従い、地域ベースの認証情報発行を判定します。グローバルURL、DNSに応じた処理地域、トークンの有効地域は別で、東京／大阪をグローバル対象外にしません。
+- **Sign-In**：[User Guideの地域説明](https://docs.aws.amazon.com/signin/latest/userguide/what-is-sign-in.html)と地域認証の動作案内を合わせて確認します。advanced登録の通常のSign-In、新しいAWS体験、Builder ID、OAuth等の条件を分け、対応地域を一律に適用しません。
+- **Artifact**：[サービスリンクロールの地域表](https://docs.aws.amazon.com/artifact/latest/ug/using-service-linked-roles.html)の非対応は、サービス全体の非対応を意味しません。全AWSアカウントからのアクセスも、配置地域が存在しないことの証明には使いません。今回の資料では全体のグローバル対象外を確定せず、地域は未確認を維持します。
+- **物理端末・オンプレミス製品**：端末自体の配置と販売国、管理サービスの登録地域、接続先クラウドサービスの地域条件は別にします。Thin Clientの端末地域の対象外は管理サービスへ、Elementalのオンプレミス配置の対象外はMediaLive Anywhereの制御やLinkの接続先へ広げません。
+- **終了予定・受付停止**：終了予定日が未来の製品、Maintenanceの旧vault型は終了済みにしません。関連サービスの終了、製品URLの転送、過去の販売記事だけで製品本体の終了を推定しません。
+
 ## 再確認の期限
 
 判定済み項目の`verified_on`（YYYY-MM-DD）から**180日超**で`scripts/check_aws_audit_decisions.py`がWARN。最初は**CIを落とさず**レビューの再確認対象にします。すべて未確認の行に形式上の検証日を付けて完了扱いにはしません。
