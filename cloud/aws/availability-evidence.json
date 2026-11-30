@@ -354,7 +354,7 @@
       "ga": "GA確認（AWS SLAの一般提供サービス一覧。旧Amazon KinesisからKinesis Streamsへの名称継承を公式発表で確認）",
       "tokyo": "サービス利用可能（現行Kinesis Data Streams公式資料で東京を確認）",
       "osaka": "サービス利用可能（現行Kinesis Data Streams公式資料で大阪を確認）",
-      "contract": "AWS登録後の利用手順を確認。新しい登録体験ではPaid Plan対象（AWS Supportとは別）。Standard／Advantageの最低利用量条件を区別し、商用事前契約要否・必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
+      "contract": "AWS登録後の利用手順を確認。新しい登録体験ではPaid Plan対象（AWS Supportとは別）。On-demand Standardはアカウント単位の最低スループットコミットメント不要、On-demand Advantageはアカウント・AWSリージョン単位の最低スループットコミットメントあり。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
       "sources": [
         "https://aws.amazon.com/legal/service-level-agreements/",
         "https://aws.amazon.com/about-aws/whats-new/2015/10/amazon-kinesis-extended-data-retention/",
@@ -366,7 +366,7 @@
         "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
       ],
       "pricing_url": "https://aws.amazon.com/kinesis/data-streams/pricing/",
-      "notes": "GA・東京／大阪は2026-11-15の根拠を保持。On-demand Advantageの最低利用量とStandardの条件を区別し、商用の事前契約要否と混同しない。 AWS登録後の利用手順を確認。新しい登録体験ではPaid Plan対象（AWS Supportとは別）。Standard／Advantageの最低利用量条件を区別し、商用事前契約要否・必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
+      "notes": "GA・東京／大阪は2026-11-15の根拠を保持。コミットメントはFAQの明示に基づき方式別に確認し、最低利用量の課金だけから個別の書面契約要否を推定しない。AWS登録後の利用手順を確認。新しい登録体験ではPaid Plan対象（AWS Supportとは別）。On-demand Standardはアカウント単位の最低スループットコミットメント不要、On-demand Advantageはアカウント・AWSリージョン単位の最低スループットコミットメントあり。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
       "verified_on": "2026-11-15",
       "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。",
       "dimension_evidence": {
@@ -391,9 +391,9 @@
           ]
         },
         "commitment": {
-          "status": "公式記載なし",
+          "status": "確認済み",
           "verified_on": "2026-11-30",
-          "finding": "FAQはOn-demand Standardの最低スループット利用量コミット不要と、Advantageのアカウント単位の最低利用量を区別する。料金・FAQ・初回設定Docsに別途の商用事前契約要否の明示は確認できない。最低利用量の課金と事前契約を同一視せず、サービス全体の契約不要を断定しない。",
+          "finding": "公式FAQに、On-demand Standardはアカウント単位の最低スループットコミットメント不要、On-demand Advantageは最低スループット利用量へのコミットメントを伴うと明記。Advantageの適用範囲はアカウント・AWSリージョン単位で、最低継続期間も公式FAQに記載されている。最低利用量の課金だけから推定せず、この明示をcommitment次元の根拠とする。個別の書面契約要否や他の容量モードへ一般化しない。数値・最低利用期間は転載せず出典を参照。",
           "sources": [
             "https://aws.amazon.com/kinesis/data-streams/faqs/",
             "https://aws.amazon.com/kinesis/data-streams/pricing/",
