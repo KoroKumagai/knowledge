@@ -1407,9 +1407,12 @@
         "https://aws.amazon.com/firehose/pricing/",
         "https://aws.amazon.com/firehose/faqs/",
         "https://docs.aws.amazon.com/firehose/latest/dev/before-you-begin.html",
-        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html",
+        "https://aws.amazon.com/about-aws/whats-new/2017/08/amazon-kinesis-firehose-is-now-available-in-asia-pacific-tokyo-eu-frankfurt-and-us-east-ohio-regions/",
+        "https://docs.aws.amazon.com/firehose/latest/dev/vpc.html",
+        "https://aws.amazon.com/jp/blogs/news/aws-asia-pacific-osaka-region-now-open-to-all-with-three-azs-more-services/"
       ],
-      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。"
+      "scope": "提供段階は2026-11-15の既存根拠を保持し、今回の地域調査で期限を延長しない。2026-11-30に非地域4次元と東京／大阪を追補。次元別の確認日・調査結果・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠に合わせ2026-11-15を維持。地域の提供条件と新規顧客受付は別に判定し、エンドポイント・クォータ・機能固有の地域一覧だけからサービス本体の提供を確定しない。公式記載なしは列挙した資料内の結果で、不存在・不提供の断定ではない。"
     },
     {
       "type": "reference",
@@ -1626,9 +1629,11 @@
       "sources": [
         "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html",
         "https://docs.aws.amazon.com/machine-learning/latest/dg/accessing-amazon-machine-learning.html",
-        "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html"
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html",
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/regions-and-endpoints.html",
+        "https://docs.aws.amazon.com/general/latest/gr/machinelearning.html"
       ],
-      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。"
+      "scope": "提供段階は2026-11-15の既存根拠を保持し、今回の地域調査で期限を延長しない。2026-11-30に非地域4次元と東京／大阪を追補。次元別の確認日・調査結果・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠に合わせ2026-11-15を維持。地域の提供条件と新規顧客受付は別に判定し、エンドポイント・クォータ・機能固有の地域一覧だけからサービス本体の提供を確定しない。公式記載なしは列挙した資料内の結果で、不存在・不提供の断定ではない。"
     },
     {
       "type": "reference",
@@ -2082,8 +2087,8 @@
       "name": "Amazon SimpleDB",
       "status": {
         "phase": "公式記載なし",
-        "tokyo": "未確認",
-        "osaka": "未確認",
+        "tokyo": "確認済み",
+        "osaka": "公式記載なし",
         "new_customers": "未確認",
         "support_plan": "公式記載なし",
         "commitment": "確認済み",
@@ -2095,9 +2100,13 @@
         "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Endpoints.html",
         "https://aws.amazon.com/simpledb/pricing/",
         "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Welcome.html",
-        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html",
+        "https://docs.aws.amazon.com/general/latest/gr/sdb.html",
+        "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/DocumentHistory.html",
+        "https://aws.amazon.com/simpledb/getting-started/",
+        "https://aws.amazon.com/blogs/database/export-amazon-simpledb-domain-data-to-amazon-s3/"
       ],
-      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。"
+      "scope": "提供段階は2026-11-15の既存根拠を保持し、今回の地域調査で期限を延長しない。2026-11-30に非地域4次元と東京／大阪を追補。次元別の確認日・調査結果・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠に合わせ2026-11-15を維持。地域の提供条件と新規顧客受付は別に判定し、エンドポイント・クォータ・機能固有の地域一覧だけからサービス本体の提供を確定しない。公式記載なしは列挙した資料内の結果で、不存在・不提供の断定ではない。"
     },
     {
       "type": "reference",
