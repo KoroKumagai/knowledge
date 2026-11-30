@@ -222,8 +222,8 @@
       "type": "reference",
       "key": "Firehose",
       "ga": "GA確認（AWS SLAの一般提供サービス一覧。2015-10-07にAWS公式がサービス導入を発表）",
-      "tokyo": "サービス利用可能（公式Firehoseクォータでリージョン別ストリーム数を確認）",
-      "osaka": "サービス利用可能（公式Firehoseクォータでリージョン別ストリーム数を確認）",
+      "tokyo": "サービス本体の東京提供開始を公式発表で確認（2017-08-24発表、2026-11-30取得）",
+      "osaka": "サービス本体の大阪提供を公式日本語版の開設発表で確認（2021-03-08公開、2026-11-30取得）",
       "contract": "AWS登録後の利用開始手順を確認。新しい登録体験ではPaid Planが必要（AWS Supportプランとは別）。公式料金は事前コミットメントなし。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
       "sources": [
         "https://aws.amazon.com/legal/service-level-agreements/",
@@ -233,12 +233,15 @@
         "https://aws.amazon.com/firehose/pricing/",
         "https://aws.amazon.com/firehose/faqs/",
         "https://docs.aws.amazon.com/firehose/latest/dev/before-you-begin.html",
-        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html",
+        "https://aws.amazon.com/about-aws/whats-new/2017/08/amazon-kinesis-firehose-is-now-available-in-asia-pacific-tokyo-eu-frankfurt-and-us-east-ohio-regions/",
+        "https://docs.aws.amazon.com/firehose/latest/dev/vpc.html",
+        "https://aws.amazon.com/jp/blogs/news/aws-asia-pacific-osaka-region-now-open-to-all-with-three-azs-more-services/"
       ],
       "pricing_url": "https://aws.amazon.com/firehose/pricing/",
-      "notes": "GA・地域は2026-11-15の根拠を保持。東京／大阪は従来のサービス固有クォータによる間接根拠で、直接資料の調査は#19。今回のPaid PlanはAWS Support契約とは別。 AWS登録後の利用開始手順を確認。新しい登録体験ではPaid Planが必要（AWS Supportプランとは別）。公式料金は事前コミットメントなし。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
+      "notes": "2026-11-30地域追補（#19）：東京・大阪ともサービス本体の提供を明記する公式発表を直接根拠に追加。クォータ・PrivateLink地域一覧は補助根拠として区別する。改称前後の名称を公式発表で照合。GAの2026-11-15根拠は未再確認。非地域条件の2026-11-30追補は維持し、次元別の出典・調査範囲はdimension_evidenceを参照。",
       "verified_on": "2026-11-15",
-      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。",
+      "scope": "提供段階は2026-11-15の既存根拠を保持し、今回の地域調査で期限を延長しない。2026-11-30に非地域4次元と東京／大阪を追補。次元別の確認日・調査結果・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠に合わせ2026-11-15を維持。地域の提供条件と新規顧客受付は別に判定し、エンドポイント・クォータ・機能固有の地域一覧だけからサービス本体の提供を確定しない。公式記載なしは列挙した資料内の結果で、不存在・不提供の断定ではない。",
       "dimension_evidence": {
         "new_customers": {
           "status": "確認済み",
@@ -278,6 +281,28 @@
             "https://aws.amazon.com/firehose/pricing/",
             "https://docs.aws.amazon.com/firehose/latest/dev/before-you-begin.html",
             "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        },
+        "tokyo": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "2017-08-24公開のAWS公式What’s NewがKinesis Firehoseの東京でのサービス提供開始を明記。2024-02-09の改称発表も確認しAmazon Data Firehoseへの継承を確認。2026-11-30に公開本文を取得・確認した。現行Docsの東京のクォータとPrivateLink対応地域は補助根拠で、直接根拠はサービス本体の提供開始発表。発表日と取得日を区別し、全機能のGA・新規受付・契約可否へは拡張しない。",
+          "sources": [
+            "https://aws.amazon.com/about-aws/whats-new/2017/08/amazon-kinesis-firehose-is-now-available-in-asia-pacific-tokyo-eu-frankfurt-and-us-east-ohio-regions/",
+            "https://aws.amazon.com/about-aws/whats-new/2024/02/amazon-data-firehose-formerly-kinesis-data-firehose/",
+            "https://docs.aws.amazon.com/firehose/latest/dev/limits.html",
+            "https://docs.aws.amazon.com/firehose/latest/dev/vpc.html"
+          ]
+        },
+        "osaka": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "2021-03-08公開のAWS公式日本語版大阪リージョン開設発表が、利用可能なサービス一覧にAmazon Kinesis Data Firehoseを明記。英語版本文にはサービス参照の展開不備があるため、名称を実際に確認できた日本語版を直接根拠とする。2024-02-09の改称発表でAmazon Data Firehoseへの継承を確認。2026-11-30に公開本文を取得・確認した。現行Docsの大阪のクォータとPrivateLink地域一覧は補助根拠で、個別機能の提供からサービス全機能のGA・新規受付・契約可否へ拡張しない。",
+          "sources": [
+            "https://aws.amazon.com/jp/blogs/news/aws-asia-pacific-osaka-region-now-open-to-all-with-three-azs-more-services/",
+            "https://aws.amazon.com/about-aws/whats-new/2024/02/amazon-data-firehose-formerly-kinesis-data-firehose/",
+            "https://docs.aws.amazon.com/firehose/latest/dev/limits.html",
+            "https://docs.aws.amazon.com/firehose/latest/dev/vpc.html"
           ]
         }
       }
@@ -417,18 +442,20 @@
       "type": "reference",
       "key": "Amazon ML",
       "ga": "新規ユーザー受付停止（公式Developer Guide）／既存ユーザー向けDocs継続。Full Shutdownとは断定しない",
-      "tokyo": "既存顧客の利用リージョンは未確認",
-      "osaka": "既存顧客の利用リージョンは未確認",
+      "tokyo": "未確認（東京のサービス本体の配置可否は確定できず。Docsの予測機能2地域と任意地域の説明を一般化しない）",
+      "osaka": "未確認（大阪のサービス本体の配置可否は確定できず。Docsの予測機能2地域と任意地域の説明を一般化しない）",
       "contract": "新規ユーザー受付停止を公式Docsで再確認。既存ユーザー向けの旧料金Docsに事前コミットメントなしと記載。必要サポートプラン・既存ユーザーの購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
       "sources": [
         "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html",
         "https://docs.aws.amazon.com/machine-learning/latest/dg/accessing-amazon-machine-learning.html",
-        "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html"
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html",
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/regions-and-endpoints.html",
+        "https://docs.aws.amazon.com/general/latest/gr/machinelearning.html"
       ],
       "pricing_url": "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html",
-      "notes": "新規受付停止と更新停止は2026-11-30に公式Docsで再確認。旧料金ページのSageMakerへの転送は別サービスであり根拠不採用。料金Docsは既存ユーザー向けの更新停止済み文書で、実請求を検証したものではない。Full Shutdownは推定しない。 新規ユーザー受付停止を公式Docsで再確認。既存ユーザー向けの旧料金Docsに事前コミットメントなしと記載。必要サポートプラン・既存ユーザーの購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
+      "notes": "2026-11-30に地域DocsとGeneral Referenceを追加調査。地域の説明は機能・呼出元・配置先の区別が不十分で、東京／大阪のサービス本体は未確認を維持。新規受付停止・Docs更新停止の既存根拠を保持。旧FAQ／料金WebのSageMakerへの転送先は根拠不採用。非地域条件はdimension_evidenceを参照。",
       "verified_on": "2026-11-15",
-      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。",
+      "scope": "提供段階は2026-11-15の既存根拠を保持し、今回の地域調査で期限を延長しない。2026-11-30に非地域4次元と東京／大阪を追補。次元別の確認日・調査結果・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠に合わせ2026-11-15を維持。地域の提供条件と新規顧客受付は別に判定し、エンドポイント・クォータ・機能固有の地域一覧だけからサービス本体の提供を確定しない。公式記載なしは列挙した資料内の結果で、不存在・不提供の断定ではない。",
       "dimension_evidence": {
         "new_customers": {
           "status": "確認済み",
@@ -466,6 +493,26 @@
             "https://docs.aws.amazon.com/machine-learning/latest/dg/accessing-amazon-machine-learning.html",
             "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html"
           ]
+        },
+        "tokyo": {
+          "status": "未確認",
+          "verified_on": "2026-11-30",
+          "finding": "既存ユーザー向けDeveloper GuideのRegions and Endpointsはリアルタイム予測のエンドポイントをバージニア北部・アイルランドの2地域に限定して列挙する一方、データセット・学習・評価・予測は任意の地域で行えるという説明もある。呼出元の地域とリソース配置地域、機能固有の一覧をサービス全体の提供と同一視できず、東京にサービス本体を配置できるかは確定できない。General Referenceも同じ2地域のエンドポイントのみで、掲載がないことを不提供の根拠にはしない。Docsは更新停止の注意書きがあり、旧FAQはSageMakerへ転送されるため転送先を根拠にしない。資料の適用範囲が不足するため公式記載なしへ置き換えず未確認を維持。",
+          "sources": [
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/regions-and-endpoints.html",
+            "https://docs.aws.amazon.com/general/latest/gr/machinelearning.html",
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html"
+          ]
+        },
+        "osaka": {
+          "status": "未確認",
+          "verified_on": "2026-11-30",
+          "finding": "既存ユーザー向けDeveloper GuideのRegions and Endpointsはリアルタイム予測のエンドポイントをバージニア北部・アイルランドの2地域に限定して列挙する一方、データセット・学習・評価・予測は任意の地域で行えるという説明もある。呼出元の地域とリソース配置地域、機能固有の一覧をサービス全体の提供と同一視できず、大阪にサービス本体を配置できるかは確定できない。General Referenceも同じ2地域のエンドポイントのみで、掲載がないことを不提供の根拠にはしない。Docsは更新停止の注意書きがあり、旧FAQはSageMakerへ転送されるため転送先を根拠にしない。資料の適用範囲が不足するため公式記載なしへ置き換えず未確認を維持。",
+          "sources": [
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/regions-and-endpoints.html",
+            "https://docs.aws.amazon.com/general/latest/gr/machinelearning.html",
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html"
+          ]
         }
       }
     },
@@ -473,29 +520,36 @@
       "type": "reference",
       "key": "Amazon SimpleDB",
       "ga": "GA・現行の新規利用条件は未確認（古いFAQでは利用開始案内あり）",
-      "tokyo": "旧FAQでは東京での利用を記載。2026-11の新規提供は未確認",
-      "osaka": "確認したFAQに大阪の記載なし。未提供とは判断しない",
+      "tokyo": "サービス本体の東京提供をFAQが明記（新規顧客受付の確定とは別）",
+      "osaka": "公式記載なし（調査したFAQ・Docs・General Referenceの範囲。大阪の不提供とは断定しない）",
       "contract": "新規受付は未確認を維持（FAQの開始案内・Pricingの新規顧客への言及はあるが更新日不明、実受付未検証）。FAQに事前コミットメントなしと記載。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
       "sources": [
         "https://aws.amazon.com/simpledb/faqs/",
         "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Endpoints.html",
         "https://aws.amazon.com/simpledb/pricing/",
         "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Welcome.html",
-        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html",
+        "https://docs.aws.amazon.com/general/latest/gr/sdb.html",
+        "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/DocumentHistory.html",
+        "https://aws.amazon.com/simpledb/getting-started/",
+        "https://aws.amazon.com/blogs/database/export-amazon-simpledb-domain-data-to-amazon-s3/"
       ],
       "pricing_url": "https://aws.amazon.com/simpledb/pricing/",
-      "notes": "FAQの利用開始案内とPricingの新規顧客への言及を2026-11-30に直接再取得したが、本文の更新日は不明。再取得だけで古い案内の現行適用を保証せず、新規受付は未確認を維持する。登録方式別一覧への未掲載を受付停止の証拠にしない。 新規受付は未確認を維持（FAQの開始案内・Pricingの新規顧客への言及はあるが更新日不明、実受付未検証）。FAQに事前コミットメントなしと記載。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
+      "notes": "2026-11-30地域追補：東京はFAQのサービス本体の提供記述を確認。大阪は列挙した公開資料の範囲で公式記載なしであり不提供とは断定しない。FAQの本文更新日は不明で、新規受付は別に未確認を維持。2026年のエクスポート記事・Docs更新履歴も新規受付の証明にはならない。非地域条件と追加調査の範囲はdimension_evidenceを参照。",
       "verified_on": "2026-11-15",
-      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。",
+      "scope": "提供段階は2026-11-15の既存根拠を保持し、今回の地域調査で期限を延長しない。2026-11-30に非地域4次元と東京／大阪を追補。次元別の確認日・調査結果・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠に合わせ2026-11-15を維持。地域の提供条件と新規顧客受付は別に判定し、エンドポイント・クォータ・機能固有の地域一覧だけからサービス本体の提供を確定しない。公式記載なしは列挙した資料内の結果で、不存在・不提供の断定ではない。",
       "dimension_evidence": {
         "new_customers": {
           "status": "未確認",
           "verified_on": "2026-11-30",
-          "finding": "FAQにAWSアカウント登録後の利用開始案内、Pricingに新規・既存顧客への言及がある。ただしページ更新日不明で、古い案内の2026-11-30時点の受付への適用と実申込は未検証。登録方式別一覧にSimpleDBの個別記載はなく、一覧外はadvanced登録等が必要という一般則を受付可否の確定には使わない。受付停止・受付可能のいずれも断定しない。",
+          "finding": "FAQにAWSアカウント登録後の利用開始案内、Pricingに新規・既存顧客への言及がある。ただしページ更新日不明で、古い案内の2026-11-30時点の受付への適用と実申込は未検証。登録方式別一覧にSimpleDBの個別記載はなく、一覧外はadvanced登録等が必要という一般則を受付可否の確定には使わない。受付停止・受付可能のいずれも断定しない。 追加でGetting Started、Developer Guideの入口・Document History、2026-03-16公開の公式エクスポート記事も確認したが、現行の新規顧客受付を確定する条件・日付は得られなかった。近年の機能追加は新規受付の根拠としない。実アカウントの申込は行っていない。",
           "sources": [
             "https://aws.amazon.com/simpledb/faqs/",
             "https://aws.amazon.com/simpledb/pricing/",
-            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html",
+            "https://aws.amazon.com/simpledb/getting-started/",
+            "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/DocumentHistory.html",
+            "https://aws.amazon.com/blogs/database/export-amazon-simpledb-domain-data-to-amazon-s3/"
           ]
         },
         "support_plan": {
@@ -526,6 +580,27 @@
             "https://aws.amazon.com/simpledb/pricing/",
             "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Welcome.html",
             "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        },
+        "tokyo": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "FAQのWhere is my data stored?はデータを指定リージョン内で冗長保存する説明に続き、サービス本体を提供している地域として東京を明記する。エンドポイント掲載だけではない直接根拠として確認。Developer Guideは地域選択・独立したドメインを説明し、General Referenceの東京エンドポイントは補助的な間接根拠とする。FAQ本文の更新日は不明で、閲覧日は2026-11-30。サービス本体の地域提供の記述に限定し、現時点の新規顧客受付・全機能のGA・実利用可否へは拡張しない。",
+          "sources": [
+            "https://aws.amazon.com/simpledb/faqs/",
+            "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Endpoints.html",
+            "https://docs.aws.amazon.com/general/latest/gr/sdb.html"
+          ]
+        },
+        "osaka": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "FAQのWhere is my data stored?のサービス提供地域一覧、Developer GuideのRegion Endpoints・Document History、General Referenceの地域一覧を確認した範囲では、大阪のサービス本体の提供／非提供を明示する記述は見つからなかった。Developer Guideの地域案内はGeneral Referenceへの参照で、そちらもエンドポイント一覧。大阪が一覧にないことから非提供とは断定しない。FAQ本文の更新日は不明。最新地域表を一括検証した結果ではなく、列挙した公開資料内の記載有無として判定する。",
+          "sources": [
+            "https://aws.amazon.com/simpledb/faqs/",
+            "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Endpoints.html",
+            "https://docs.aws.amazon.com/general/latest/gr/sdb.html",
+            "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/DocumentHistory.html"
           ]
         }
       }

@@ -104,7 +104,7 @@ Maintenance行の2025-10-07は発表日です。新規受付停止の実効日20
 
 ## 第1段の非地域条件の追補（2026-11-30）
 
-公開の公式FAQ・料金・利用開始Docsで、優先6サービスの新規受付・必要サポートプラン・事前契約・購入経路を調査しました。42判定のうち未確認は25から5へ減少（確認済み21、公式記載なし16）。残る5判定はAmazon MLとSimpleDBの東京／大阪各2判定、SimpleDBの新規受付1判定で、[#13](https://github.com/KoroKumagai/knowledge/issues/13)は継続します。
+公開の公式FAQ・料金・利用開始Docsで、優先6サービスの新規受付・必要サポートプラン・事前契約・購入経路を調査しました。この非地域追補時点では42判定のうち未確認は25から5へ減少（確認済み21、公式記載なし16）。この時点で残った5判定はAmazon MLとSimpleDBの東京／大阪各2判定、SimpleDBの新規受付1判定で、[#13](https://github.com/KoroKumagai/knowledge/issues/13)は継続します。
 
 | サービス | 非地域条件の主な確認結果 |
 |---|---|
@@ -119,7 +119,26 @@ Maintenance行の2025-10-07は発表日です。新規受付停止の実効日20
 
 次元ごとの出典URL・調査範囲・確認日は[根拠JSON](availability-evidence.json)の `dimension_evidence` に記録しています。既存の提供段階と地域は2026-11-15の根拠を保持し、行単位の `verified_on` も維持して、部分的な追補で古い根拠の180日WARN期限を延長しません。[判定原本](availability-decisions.json)と[生成集計](availability-decisions.md)をあわせて参照してください。
 
-地域の追加調査とFirehoseの間接根拠の強化は[#19](https://github.com/KoroKumagai/knowledge/issues/19)等で継続します。今回の追補は公開ページのみを使用し、地域表の内部API・SSMの実取得は行っていません。
+その後の地域調査とFirehoseの根拠強化は、次節の地域・受付追補を参照してください。非地域追補は公開ページのみを使用し、地域表の内部API・SSMの実取得は行っていません。
+
+## 第1段の地域・受付の追補（2026-11-30）
+
+[#13](https://github.com/KoroKumagai/knowledge/issues/13)の残り5判定と、[#19](https://github.com/KoroKumagai/knowledge/issues/19)のFirehose東京／大阪の根拠を公開の公式Docs・FAQ・発表で調査しました。第1段42判定は**確認済み22・公式記載なし17・未確認3**です。全128件の最新集計は[判定台帳](availability-decisions.md)を参照してください。
+
+| 対象 | 判定・根拠と限界 |
+|---|---|
+| Amazon ML 東京／大阪 | **未確認を維持**。[地域Docs](https://docs.aws.amazon.com/machine-learning/latest/dg/regions-and-endpoints.html)はリアルタイム予測のエンドポイントを米国東部・アイルランドの2地域に限定して列挙する一方、データセット・学習・評価・予測は任意の地域で行えると説明。機能・呼出元・リソース配置先を区別できず、東京／大阪のサービス本体の配置可否を確定しない。[General Reference](https://docs.aws.amazon.com/general/latest/gr/machinelearning.html)も2地域のエンドポイント一覧にとどまる。更新停止済みDocsの限界を記録し、資料不足を公式記載なしへ置き換えない |
+| SimpleDB 東京 | **確認済み**。[FAQ](https://aws.amazon.com/simpledb/faqs/)のデータ保管場所の説明は、サービス本体の提供地域として東京を明記。[Developer Guide](https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Endpoints.html)から参照される[エンドポイント一覧](https://docs.aws.amazon.com/general/latest/gr/sdb.html)は間接的な補助根拠。FAQ本文の更新日は不明で、新規顧客の受付・全機能のGAは確定しない |
+| SimpleDB 大阪 | **公式記載なし**。同じFAQ・地域Docs・General Referenceと[Document History](https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/DocumentHistory.html)で大阪のサービス本体の提供／非提供の明示は見つからなかった。調査した公開資料内の記載有無であり、大阪の不提供とは断定しない |
+| Firehose 東京 | **確認済みを維持し直接根拠を追加**。[2017-08-24の公式発表](https://aws.amazon.com/about-aws/whats-new/2017/08/amazon-kinesis-firehose-is-now-available-in-asia-pacific-tokyo-eu-frankfurt-and-us-east-ohio-regions/)がサービス本体の東京での提供開始を明記 |
+| Firehose 大阪 | **確認済みを維持し直接根拠を追加**。[2021-03-08公開の日本語版大阪開設発表](https://aws.amazon.com/jp/blogs/news/aws-asia-pacific-osaka-region-now-open-to-all-with-three-azs-more-services/)が利用可能なサービスとしてAmazon Kinesis Data Firehoseを明記。英語版本文の参照展開不備を避け、実際にサービス名を確認できた日本語版を採用 |
+| SimpleDB 新規受付 | **未確認を維持**。FAQ・[Getting Started](https://aws.amazon.com/simpledb/getting-started/)・[Pricing](https://aws.amazon.com/simpledb/pricing/)の開始案内に加え、Docsの更新履歴と[2026-03-16の公式エクスポート記事](https://aws.amazon.com/blogs/database/export-amazon-simpledb-domain-data-to-amazon-s3/)を確認。近年の機能追加は現行の新規受付を証明せず、受付条件の現行適用や実申込を確定できない |
+
+Firehoseは[2024-02-09の改称発表](https://aws.amazon.com/about-aws/whats-new/2024/02/amazon-data-firehose-formerly-kinesis-data-firehose/)も照合しました。[クォータ](https://docs.aws.amazon.com/firehose/latest/dev/limits.html)や[PrivateLinkの対応地域](https://docs.aws.amazon.com/firehose/latest/dev/vpc.html)は補助根拠とし、個別機能の提供を全機能のGA・新規受付・契約可否へ一般化しません。発表・本文更新の日付と取得日（2026-11-30 UTC）は区別して記録しています。
+
+**#13は未確認3判定が残るためOpenを維持します。** Amazon MLはサービス本体のリソース配置地域を明示する公式資料・AWSからの説明、SimpleDB新規受付は現在適用される受付条件の公式説明が必要です。#19は東京・大阪それぞれの直接根拠を追加したため、この追補の反映で完了条件を満たします。
+
+各次元の調査結果・出典・確認日は[根拠JSON](availability-evidence.json)の `dimension_evidence` を参照してください。提供段階の古い根拠の期限を延長せず、行単位の確認日は維持しています。地域表の内部API、SSM、実アカウントでの申込・API操作は利用していません。
 
 ## 公式Products照合の残課題
 
