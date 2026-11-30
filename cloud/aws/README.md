@@ -9,7 +9,7 @@ Cloudflareで採用した「全件の公式目録」と「編集された独自�
 | [products.md](products.md) | 公式Products検索のサービス区分 **237カード** を全件収録（2026-11-14 UTC、32カテゴリ） |
 | [products-source.json](products-source.json) | 公式サイト内部の検索エンドポイントの totalHits・取得日・製品ID・掲載名・URL・カテゴリの取得記録 |
 | [products-coverage.md](products-coverage.md) | Products **237カード** とGeneral Reference **269項目**を相互照合。未対応を残す |
-| [open-items.md](open-items.md) | **未対応33カードと95参照項目**の暫定分類、GA・東京/大阪リージョン・契約条件の検証台帳（**公式根拠付き個別確認15件**） |
+| [open-items.md](open-items.md) | **未対応33カードと95参照項目**の暫定分類、GA・東京/大阪リージョン・契約条件の検証台帳（**公式根拠付き個別確認22件**） |
 | [open-items-classification.json](open-items-classification.json) | 対応未確定128項目の原票ID付き分類データ（独立サービス／機能／開発ツール／旧製品など） |
 | [availability-evidence.json](availability-evidence.json) | 公式根拠に基づくGA・リージョン・契約条件の確認記録と未確認の区別 |
 | [availability-decisions.md](availability-decisions.md) | 未対応128件×7次元の確認済み／公式記載なし／対象外／未確認の進捗と第1段6項目 |
@@ -90,13 +90,13 @@ Maintenance行の2025-10-07は発表日です。新規受付停止の実効日20
 
 - [open-items.md](open-items.md)に**Products側33カード、General Reference側95参照項目をすべて一次分類**。既存の237/269件や分類75/101/28/33は変更していません。
 - **一次分類は仮説**です。原票の名称・機能説明・公式エンドポイント参照を根拠にした作業上の分類であり、GA・独立サービス・契約可能性の確定ではありません。
-- GA・東京/大阪の提供・契約条件の**個別確認は15項目まで着手**。Aurora DSQL、Amazon Q Business、Service Quotas、Support API、WAF Classic、RTB Fabric、Nova Act、WorkSpaces Thin Client、旧Amazon Glacier（vault型）、VPC Lattice、Firehose、Private CA、Kinesis Data Streams、Amazon ML、Amazon SimpleDBの公式根拠を[別データ](availability-evidence.json)で管理しています。全128件の検証完了を主張しません。
+- GA・東京/大阪の提供・契約条件の**個別確認は22項目まで着手**。Aurora DSQL、Amazon Q Business、Service Quotas、Support API、WAF Classic、RTB Fabric、Nova Act、WorkSpaces Thin Client、旧Amazon Glacier（vault型）、VPC Lattice、Firehose、Private CA、Kinesis Data Streams、Amazon ML、Amazon SimpleDBに加え、第4段のSTS、Sign-In、Artifact、Dash Cart、Elemental Appliances & Software、IoT Button、Service Management Connectorの公式根拠を[別データ](availability-evidence.json)で管理しています。全128件の検証完了を主張しません。
 - 各リージョンでのAWS公式データは[AWS Capabilities by Region](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/)が優先参照先です。公式の[S3公開データ取得](https://aws.amazon.com/blogs/storage/building-automated-aws-regional-availability-checks-with-amazon-s3/)にはAWS認証・IAM権限が必要なため、このPRでは一括取得は実施していません。
 - `python scripts/render_aws_open_items.py --write`で台帳再生成、`--check`で元データ・検証根拠・Markdownの全件整合性をチェックします。
 
 ## 提供条件判定の進捗と継続方法
 
-- 公式根拠付き**15件**（第1段のVPC Lattice、Firehose、Private CA、Kinesis Data Streams、Amazon ML、SimpleDBを追加）。すべての次元が確定した数ではなく、未確認は残っています。
+- 公式根拠付き**22件**（第1段6件と第4段の追加7件を含む）。すべての次元が確定した数ではなく、未確認は残っています。
 - **128件×7次元**について[判定台帳](availability-decisions.md)を整備。CLI/SDK等のツール、公式Full Shutdownの製品、物理端末は、根拠付きで**対象外**にできるようにしました。
 - [判定規約](availability-policy.md)でGA・Preview・Maintenance等の根拠、`公式記載なし`と`未確認`の違い、契約条件（新規顧客・サポートプラン・事前契約・購入経路のみ）、検証から180日超のCI警告を明文化。料金の数値は転記しません。
 - AWS SSMのサービス・リージョン公開パラメータは**GAや新規利用の根拠にせず**、読み取り専用OIDCの[手動Workflow](../../.github/workflows/probe-aws-ssm-regions.yml)で試験する方針。AWS側のRole未接続のため、実際のSSM取得は**未実施**です（[#17](https://github.com/KoroKumagai/knowledge/issues/17)）。
@@ -139,6 +139,30 @@ Firehoseは[2024-02-09の改称発表](https://aws.amazon.com/about-aws/whats-ne
 **#13は未確認3判定が残るためOpenを維持します。** Amazon MLはサービス本体のリソース配置地域を明示する公式資料・AWSからの説明、SimpleDB新規受付は現在適用される受付条件の公式説明が必要です。#19は東京・大阪それぞれの直接根拠を追加したため、この追補の反映で完了条件を満たします。
 
 各次元の調査結果・出典・確認日は[根拠JSON](availability-evidence.json)の `dimension_evidence` を参照してください。提供段階の古い根拠の期限を延長せず、行単位の確認日は維持しています。地域表の内部API、SSM、実アカウントでの申込・API操作は利用していません。
+
+## 第4段の対象外・地域・提供制限の追補（2026-11-30）
+
+[#16](https://github.com/KoroKumagai/knowledge/issues/16)の27件を固定IDで照合し、既存のツール8件・終了済み10件を維持したうえで、主な残作業の9件を7次元ずつ公開公式資料で照会しました。第4段189判定の**未確認は50から18へ減少**しました。確定値は利用可能の肯定だけを意味せず、公式記載なしは照会範囲内の結果です。最新の全体集計は[判定台帳](availability-decisions.md)を参照してください。
+
+| 対象 | 地域・対象外の判断と残件 |
+|---|---|
+| AWS STS | [地域Docs](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_region-endpoints.html)・[耐障害性Docs](https://docs.aws.amazon.com/IAM/latest/UserGuide/disaster-recovery-resiliency.html)は地域ベースの認証情報発行を説明。東京／大阪を確認済みにし、グローバル対象外にはしない。グローバルURLのDNS依存の処理地域とトークン有効地域は別。その他の次元は照会資料内で公式記載なし |
+| AWS Sign-In | [User Guideの地域説明](https://docs.aws.amazon.com/signin/latest/userguide/what-is-sign-in.html)が対応地域を明示的に委ねる[参照表](https://docs.aws.amazon.com/general/latest/gr/signin-service.html)と、[IAMの地域認証の動作案内](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_sign-in.html)を合わせ、東京／大阪を確認済み。advanced登録の通常のSign-Inに限り、新しいAWS体験・Builder ID・OAuthなどを一律に含めない |
+| AWS Artifact | [FAQ](https://aws.amazon.com/artifact/faq/)の全AWSアカウントのアクセス・新規登録案内を確認。一方、[ロールの地域表](https://docs.aws.amazon.com/artifact/latest/ug/using-service-linked-roles.html)はサービス全体の地域を証明しない。東京／大阪をグローバル対象外にする直接根拠が不足し、地域2判定と商用事前契約／文書のNDA等の区別の1判定を未確認で維持 |
+| Amazon Dash Cart | [公式記事](https://aws.amazon.com/blogs/industries/amazon-fresh-saves-shoppers-time-and-drives-satisfaction-with-dash-cart/)でスマートカートという物理端末の性質を確認し、地域2判定の対象外を維持。旧製品URLはAWSトップへ転送され、現行の提供段階・新規販売・サポート・事前契約・購入経路の5判定は未確認 |
+| AWS IoT Button | [公式Overview](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/internet-of-things-services.html)で物理ボタンと確認し、地域2判定の対象外を維持。旧製品・FAQはIoT Core Docsへ転送されるため、そのサービスや過去の販売を本製品の現行可否に使わない。非地域5判定は未確認 |
+| AWS Elemental Appliances & Software | [製品ページ](https://aws.amazon.com/elemental-appliances-software/)のオンプレミス配置に限り地域対象外を維持。MediaLive Anywhereの制御・Linkの接続先は別。モデル・注文・国ごとに条件が異なり、新規受付・必須サポート・事前契約の3判定を未確認で維持。[Service Plan](https://aws.amazon.com/legal/elemental-appliances-software-service-plan/)から参照される旧製品規約は404で取得できなかった |
+| Amazon WorkSpaces Thin Client | [終了Docs](https://docs.aws.amazon.com/workspaces-thin-client/latest/ug/workspacesthinclient-end-of-support.html)で2027-03-31終了予定、新規受付停止、既存顧客の条件付き注文と移行を確認。2026-03-31／2026-04-20の記述差を保持。端末の地域対象外は管理サービスの登録地域へ広げない。必須サポートプラン・事前コミットメントは照会範囲で公式記載なし |
+| AWS Service Management Connector | [終了Docs](https://docs.aws.amazon.com/smc/latest/ag/smc-end-of-support.html)で2026-03-31受付停止、2027-03-31終了予定を確認。[前提条件Docs](https://docs.aws.amazon.com/smc/latest/ag/aws-prereqs.html)にSupport連携のBusiness／Enterprise等の機能別条件がある。全機能へ一括適用せず、東京／大阪はITSM製品と統合機能・依存先を特定するまで未確認 |
+| 旧Amazon Glacier | [Pricing](https://aws.amazon.com/s3/glacier/pricing/)で旧vault型の2025-12-15新規受付停止と既存データの継続アクセスを再確認。[2012年の導入発表](https://aws.amazon.com/blogs/aws/amazon-glacier-offsite-archival-storage-for-one-penny-per-gb-per-month/)の東京と[大阪開設発表](https://aws.amazon.com/jp/blogs/news/aws-asia-pacific-osaka-region-now-open-to-all-with-three-azs-more-services/)を直接根拠に地域確認。エンドポイント表は補助根拠とし、S3ストレージクラスや新規利用可能へ拡張しない |
+
+今回は**対象外（グローバル）を追加していません**。候補という分類を結論にせず、STS・Sign-Inは地域ごとの動作を確認し、Artifactは根拠不足を残しました。既存の物理端末4件の地域対象外とツール・終了済み18件の判定値も変えていません。
+
+**#16は未確認18判定が残るためOpenを維持します。** 残件はArtifact 3、Dash Cart 5、IoT Button 5、Elemental 3、Connector 2です。端末2件は現行の公式販売／契約案内、Elementalは対象モデル・注文・設置国の契約条件、Artifactはサービス全体の地域と対象文書の契約条件、Connectorは利用する統合機能・依存先の地域根拠が必要です。残件を#14・#15へ黙って移管せず、固定IDの担当区分を維持します。
+
+[#13](https://github.com/KoroKumagai/knowledge/issues/13)の残る3判定は新たな公式資料またはAWSからの回答待ちとし、Openのまま追加調査を保留します。以降は #27 の取得済みデータからの再描画 → #26 → #27 の日付表示 → #14 → #15 の順で進めます。#30・#33は別途扱います。
+
+次元別の結果・出典・確認日は[根拠JSON](availability-evidence.json)に記録しています。旧来の行単位の確認日とGlacierのMaintenance照合日は維持し、再取得していない根拠の180日WARN期限を延長しません。実申込・購入・AWSアカウント操作・内部API・SSM実取得は行っていません。
 
 ## 公式Products照合の残課題
 
