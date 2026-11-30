@@ -25,13 +25,23 @@ jobs:
       - name: Install AWS directory parser
         run: python -m pip install beautifulsoup4
       - name: Generate official AWS reference and lifecycle snapshots
-        run: python scripts/refresh_aws_service_catalog.py
+        run: python scripts/refresh_aws_service_catalog.py --refresh
       - name: Validate BEFORE opening review pull request
         run: |
-          python -m py_compile scripts/refresh_aws_service_catalog.py scripts/check_aws_service_catalog.py
-          python scripts/check_aws_service_catalog.py
+          python -m py_compile scripts/*.py
           python scripts/check_cloud_consistency.py
           python scripts/check_cloudflare_catalog.py
+          python scripts/test_aws_lifecycle.py
+          python scripts/refresh_aws_service_catalog.py --check
+          python scripts/test_aws_service_catalog.py
+          python scripts/check_aws_service_catalog.py
+          python scripts/check_aws_marketing_products.py
+          python scripts/render_aws_open_items.py --check
+          python scripts/check_aws_audit_decisions.py --self-test-retirement
+          python scripts/test_aws_audit_decisions.py
+          python scripts/check_aws_audit_decisions.py --check
+          python scripts/check_aws_audit_decisions.py --as-of 2027-06-01 --quiet-warnings
+          python scripts/probe_aws_ssm_regions.py --self-test
       # GITHUB_TOKEN-created PRs do not trigger other PR workflows.
       # The validations above are mandatory, and PR review is still required.
       - name: Propose changes for human review (never push directly to main)
@@ -41,6 +51,7 @@ jobs:
           branch: automation/aws-official-service-catalog
           delete-branch: true
           add-paths: |
+            cloud/aws/catalog-source.json
             cloud/aws/catalog.md
             cloud/aws/lifecycle.md
             cloud/aws/lifecycle-unmatched.md
@@ -52,6 +63,8 @@ jobs:
           body: |
             This PR refreshes AWS General Reference endpoint/quota listings and
             Maintenance, Sunset, and Full Shutdown records.
+            Parsed facts and the fetch date are saved in catalog-source.json;
+            generated Markdown is checked against this JSON before PR creation.
             It is a review proposal, not an automatic merge.
             Checks ran in the proposing workflow before PR creation.
             Verify service names, lifecycle category changes, and coverage.
