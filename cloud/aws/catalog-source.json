@@ -1,0 +1,1907 @@
+{
+  "schema_version": 1,
+  "fetched_on": "2026-11-14",
+  "sources": {
+    "endpoints": "https://docs.aws.amazon.com/general/latest/gr/aws-service-information.html",
+    "maintenance": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html",
+    "sunset": "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html",
+    "shutdown": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+  },
+  "services": [
+    {
+      "name": "Account access management",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/account-access.html"
+    },
+    {
+      "name": "Amazon AI Operations",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/aiops_region.html"
+    },
+    {
+      "name": "Amplify",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/amplify.html"
+    },
+    {
+      "name": "API Gateway",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/apigateway.html"
+    },
+    {
+      "name": "AWS AppConfig",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/appconfig.html"
+    },
+    {
+      "name": "AppFabric",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/appfabric.html"
+    },
+    {
+      "name": "ARC",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/arc.html"
+    },
+    {
+      "name": "App Mesh",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/appmesh.html"
+    },
+    {
+      "name": "App Runner",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/apprunner.html"
+    },
+    {
+      "name": "Amazon AppFlow",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/appflow.html"
+    },
+    {
+      "name": "Application Auto Scaling",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/as-app.html"
+    },
+    {
+      "name": "Application Discovery Service",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/appdiscserv.html"
+    },
+    {
+      "name": "MGN",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/mgn.html"
+    },
+    {
+      "name": "WorkSpaces Applications",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/aas2.html"
+    },
+    {
+      "name": "AWS App Studio",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/appstudio.html"
+    },
+    {
+      "name": "AWS AppSync",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/appsync.html"
+    },
+    {
+      "name": "Athena",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/athena.html"
+    },
+    {
+      "name": "Audit Manager",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/audit-manager.html"
+    },
+    {
+      "name": "Amazon A2I",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/a2i.html"
+    },
+    {
+      "name": "Aurora",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/aurora.html"
+    },
+    {
+      "name": "Aurora DSQL",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/dsql.html"
+    },
+    {
+      "name": "AWS Auto Scaling",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/autoscaling_region.html"
+    },
+    {
+      "name": "AWS MCP Server",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/aws-mcp.html"
+    },
+    {
+      "name": "B2B Data Interchange",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/b2bi-service.html"
+    },
+    {
+      "name": "AWS Backup",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/bk.html"
+    },
+    {
+      "name": "AWS Batch",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/batch.html"
+    },
+    {
+      "name": "Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    },
+    {
+      "name": "Amazon Bedrock AgentCore",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/bedrock_agentcore.html"
+    },
+    {
+      "name": "Billing and Cost Management",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/billing.html"
+    },
+    {
+      "name": "AWS Billing Conductor",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/billingconductor.html"
+    },
+    {
+      "name": "Braket",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/braket.html"
+    },
+    {
+      "name": "AWS Certificate Manager",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/acm.html"
+    },
+    {
+      "name": "Amazon Chime",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/chime.html"
+    },
+    {
+      "name": "Amazon Chime SDK",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/chime-sdk.html"
+    },
+    {
+      "name": "AWS Clean Rooms",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/clean-rooms.html"
+    },
+    {
+      "name": "AWS Clean Rooms ML",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/clean-rooms-ml.html"
+    },
+    {
+      "name": "Cloud Control API",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cloudcontrolapi.html"
+    },
+    {
+      "name": "AWS Cloud9",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cloud9.html"
+    },
+    {
+      "name": "Cloud Directory",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/clouddirectory.html"
+    },
+    {
+      "name": "Cloud WAN",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cloudwan.html"
+    },
+    {
+      "name": "CloudFormation",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cfn.html"
+    },
+    {
+      "name": "CloudFront",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cf_region.html"
+    },
+    {
+      "name": "AWS CloudHSM",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cloudhsm.html"
+    },
+    {
+      "name": "AWS Cloud Map",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cloud_map.html"
+    },
+    {
+      "name": "Amazon CloudSearch",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cloudsearch.html"
+    },
+    {
+      "name": "CloudShell",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cloudshell.html"
+    },
+    {
+      "name": "Amazon CodeCatalyst",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codecatalyst.html"
+    },
+    {
+      "name": "AWS Control Catalog",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/controlcatalog.html"
+    },
+    {
+      "name": "CloudTrail",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ct.html"
+    },
+    {
+      "name": "CloudWatch",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cw_region.html"
+    },
+    {
+      "name": "CloudWatch Application Insights",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/applicationinsights.html"
+    },
+    {
+      "name": "CloudWatch Application Signals",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cwApplicationSignals_region.html"
+    },
+    {
+      "name": "CloudWatch Events",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cwe_region.html"
+    },
+    {
+      "name": "CloudWatch Internet Monitor",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cwim_region.html"
+    },
+    {
+      "name": "CloudWatch Logs",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cwl_region.html"
+    },
+    {
+      "name": "CloudWatch Network Synthetic Monitor",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cwnm_region.html"
+    },
+    {
+      "name": "CloudWatch OAM",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cloudwatchoam.html"
+    },
+    {
+      "name": "CloudWatch Observability Admin",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cwobsadmin.html"
+    },
+    {
+      "name": "CloudWatch Omni",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cwomni.html"
+    },
+    {
+      "name": "CloudWatch RUM",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cw_rum_region.html"
+    },
+    {
+      "name": "CloudWatch Synthetics",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cw-synthetics_region.html"
+    },
+    {
+      "name": "CodeArtifact",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codeartifact.html"
+    },
+    {
+      "name": "CodeBuild",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codebuild.html"
+    },
+    {
+      "name": "CodeCommit",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codecommit.html"
+    },
+    {
+      "name": "AWS CodeConnections",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codeconnections.html"
+    },
+    {
+      "name": "CodeDeploy",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codedeploy.html"
+    },
+    {
+      "name": "CodeGuru Profiler",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codeguru-profiler.html"
+    },
+    {
+      "name": "CodeGuru Reviewer",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codeguru-reviewer.html"
+    },
+    {
+      "name": "CodeGuru Security",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codeguru-security.html"
+    },
+    {
+      "name": "CodePipeline",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codepipeline.html"
+    },
+    {
+      "name": "AWS CodeStar Connections",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codestar_connections.html"
+    },
+    {
+      "name": "AWS CodeStar Notifications",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/codestar_notifications.html"
+    },
+    {
+      "name": "Amazon Cognito",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/cognito.html"
+    },
+    {
+      "name": "Amazon Comprehend",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/comprehend.html"
+    },
+    {
+      "name": "Amazon Comprehend Medical",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/comprehend-med_region.html"
+    },
+    {
+      "name": "Compute Optimizer",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/compute-optimizer.html"
+    },
+    {
+      "name": "AWS Config",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/awsconfig.html"
+    },
+    {
+      "name": "Connect Customer",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/connect_region.html"
+    },
+    {
+      "name": "Connect Health",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/connecthealth.html"
+    },
+    {
+      "name": "AWS Control Tower",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/controltower.html"
+    },
+    {
+      "name": "AWS Data Exchange",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/dataexchange.html"
+    },
+    {
+      "name": "Amazon DataZone",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/datazone.html"
+    },
+    {
+      "name": "Amazon Data Lifecycle Manager",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/dlm.html"
+    },
+    {
+      "name": "AWS Data Pipeline",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/datapipeline.html"
+    },
+    {
+      "name": "DataSync",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/datasync.html"
+    },
+    {
+      "name": "AWS DMS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/dms.html"
+    },
+    {
+      "name": "AWS Deadline Cloud",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/deadlinecloud.html"
+    },
+    {
+      "name": "AWS DeepRacer",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/deepracer.html"
+    },
+    {
+      "name": "Detective",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/detective.html"
+    },
+    {
+      "name": "DevOps Guru",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/devops-guru.html"
+    },
+    {
+      "name": "Device Farm",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/devicefarm.html"
+    },
+    {
+      "name": "AWS Direct Connect",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/dc.html"
+    },
+    {
+      "name": "Directory Service",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ds_region.html"
+    },
+    {
+      "name": "Amazon DocumentDB",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/amazondocdb.html"
+    },
+    {
+      "name": "DynamoDB",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ddb.html"
+    },
+    {
+      "name": "Elastic Beanstalk",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/elasticbeanstalk.html"
+    },
+    {
+      "name": "Amazon EBS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ebs-service.html"
+    },
+    {
+      "name": "Amazon EC2",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ec2-service.html"
+    },
+    {
+      "name": "Amazon EC2 Auto Scaling",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/as.html"
+    },
+    {
+      "name": "EC2 Image Builder",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/imagebuilder.html"
+    },
+    {
+      "name": "EC2 Instance Connect",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ec2-instance-connect.html"
+    },
+    {
+      "name": "Amazon ECR",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ecr.html"
+    },
+    {
+      "name": "Amazon ECR Public",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ecr-public.html"
+    },
+    {
+      "name": "Amazon ECS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ecs-service.html"
+    },
+    {
+      "name": "Amazon EKS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/eks.html"
+    },
+    {
+      "name": "Amazon EFS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/elasticfilesystem.html"
+    },
+    {
+      "name": "Elastic Load Balancing",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/elb.html"
+    },
+    {
+      "name": "Elastic Disaster Recovery",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/drs.html"
+    },
+    {
+      "name": "ElastiCache",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/elasticache-service.html"
+    },
+    {
+      "name": "Elemental Inference",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/elemental-inference.html"
+    },
+    {
+      "name": "Amazon MemoryDB",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/memorydb-service.html"
+    },
+    {
+      "name": "AWS Entity Resolution",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/entity-resolution.html"
+    },
+    {
+      "name": "AWS End User Messaging",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/end-user-messaging.html"
+    },
+    {
+      "name": "Amazon EMR",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/emr.html"
+    },
+    {
+      "name": "EventBridge",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ev.html"
+    },
+    {
+      "name": "EventBridge Pipes",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ev_pipes.html"
+    },
+    {
+      "name": "EventBridge Scheduler",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/eventbridgescheduler.html"
+    },
+    {
+      "name": "EventBridge Schemas",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/eventbridgeschemas.html"
+    },
+    {
+      "name": "Amazon EVS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/evs.html"
+    },
+    {
+      "name": "FinSpace",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/finspace.html"
+    },
+    {
+      "name": "AWS FIS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/fis.html"
+    },
+    {
+      "name": "Firehose",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/fh.html"
+    },
+    {
+      "name": "Firewall Manager",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/firewallmanager.html"
+    },
+    {
+      "name": "Forecast",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/forecast.html"
+    },
+    {
+      "name": "Amazon Fraud Detector",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/fraud-detector.html"
+    },
+    {
+      "name": "FreeRTOS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/amazon-freertos.html"
+    },
+    {
+      "name": "Amazon FSx",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/fsxn.html"
+    },
+    {
+      "name": "Amazon GameLift Servers",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/gamelift.html"
+    },
+    {
+      "name": "Amazon GameLift Streams",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/gameliftstreams.html"
+    },
+    {
+      "name": "Global Accelerator",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/global_accelerator.html"
+    },
+    {
+      "name": "Global Networks for Transit Gateways",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/network_manager.html"
+    },
+    {
+      "name": "AWS Glue",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/glue.html"
+    },
+    {
+      "name": "DataBrew",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/gluedatabrew.html"
+    },
+    {
+      "name": "Amazon Managed Grafana",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/grafana-service.html"
+    },
+    {
+      "name": "AWS Ground Station",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/gs.html"
+    },
+    {
+      "name": "GuardDuty",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/guardduty.html"
+    },
+    {
+      "name": "AWS Health",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/awshealth.html"
+    },
+    {
+      "name": "HealthImaging",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/healthimaging.html"
+    },
+    {
+      "name": "HealthLake",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/Amazon-HealthLake.html"
+    },
+    {
+      "name": "AWS HealthOmics",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/healthomics-quotas.html"
+    },
+    {
+      "name": "IAM",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/iam-service.html"
+    },
+    {
+      "name": "IAM Access Analyzer",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/access-analyzer.html"
+    },
+    {
+      "name": "IAM Identity Center",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/sso.html"
+    },
+    {
+      "name": "IAM Roles Anywhere",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/rolesanywhere.html"
+    },
+    {
+      "name": "Incident Manager",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/incident-manager.html"
+    },
+    {
+      "name": "Amazon Inspector",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/inspector2.html"
+    },
+    {
+      "name": "AWS IoT Core",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/iot-core.html"
+    },
+    {
+      "name": "AWS IoT Device Defender",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/iot_device_defender.html"
+    },
+    {
+      "name": "AWS IoT Device Management",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/iot_device_management.html"
+    },
+    {
+      "name": "AWS IoT FleetWise",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/iotfleetwise.html"
+    },
+    {
+      "name": "AWS IoT Wireless",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/iot-lorawan.html"
+    },
+    {
+      "name": "AWS IoT Greengrass V1",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/greengrass.html"
+    },
+    {
+      "name": "AWS IoT Greengrass V2",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/greengrassv2.html"
+    },
+    {
+      "name": "AWS IoT SiteWise",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/iot-sitewise.html"
+    },
+    {
+      "name": "AWS IoT TwinMaker",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/iot-twinmaker.html"
+    },
+    {
+      "name": "Amazon IVS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ivs.html"
+    },
+    {
+      "name": "Amazon Kendra",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/kendra.html"
+    },
+    {
+      "name": "Amazon Keyspaces",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/keyspaces.html"
+    },
+    {
+      "name": "AWS KMS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/kms.html"
+    },
+    {
+      "name": "Kinesis Data Streams",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ak.html"
+    },
+    {
+      "name": "Kinesis Video Streams",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/akv.html"
+    },
+    {
+      "name": "Lake Formation",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/lake-formation.html"
+    },
+    {
+      "name": "Lambda",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/lambda-service.html"
+    },
+    {
+      "name": "Launch Wizard",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/launchwizard.html"
+    },
+    {
+      "name": "Amazon Lex",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/lex.html"
+    },
+    {
+      "name": "License Manager",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/licensemanager.html"
+    },
+    {
+      "name": "Lightsail",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/lightsail.html"
+    },
+    {
+      "name": "Amazon Location Service",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/location.html"
+    },
+    {
+      "name": "Lookout for Equipment",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/lookoutequipment.html"
+    },
+    {
+      "name": "Macie",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/macie.html"
+    },
+    {
+      "name": "AWS Mainframe Modernization",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/m2.html"
+    },
+    {
+      "name": "Amazon ML",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/machinelearning.html"
+    },
+    {
+      "name": "Managed Blockchain",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/managedblockchain.html"
+    },
+    {
+      "name": "Managed Service for Apache Flink",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ka.html"
+    },
+    {
+      "name": "AWS Managed Services",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/managedservices.html"
+    },
+    {
+      "name": "AWS Management Console",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/mgmt-console.html"
+    },
+    {
+      "name": "Amazon MWAA",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/mwaa.html"
+    },
+    {
+      "name": "AWS Marketplace",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/aws-marketplace.html"
+    },
+    {
+      "name": "Amazon MSK",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/msk.html"
+    },
+    {
+      "name": "Amazon MSK Connect",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/msk-connect.html"
+    },
+    {
+      "name": "MediaConnect",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/mediaconnect.html"
+    },
+    {
+      "name": "MediaConvert",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/mediaconvert.html"
+    },
+    {
+      "name": "MediaLive",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/medialive_region.html"
+    },
+    {
+      "name": "MediaPackage",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/mediapackage.html"
+    },
+    {
+      "name": "MediaTailor",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/mediatailor.html"
+    },
+    {
+      "name": "Migration Hub",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/migrationhubn.html"
+    },
+    {
+      "name": "Migration Hub Orchestrator",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/migrationhuborchestrator.html"
+    },
+    {
+      "name": "AWS Migration Hub Refactor Spaces",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/migrationhub-refactor-spaces.html"
+    },
+    {
+      "name": "Migration Hub Strategy Recommendations",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/migrationhubstrategy.html"
+    },
+    {
+      "name": "Amazon Monitron",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/monitron.html"
+    },
+    {
+      "name": "Amazon MQ",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/amazon-mq.html"
+    },
+    {
+      "name": "Neptune",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/neptune.html"
+    },
+    {
+      "name": "Network Firewall",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/network-firewall.html"
+    },
+    {
+      "name": "Network Security Manager",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/network-security-manager.html"
+    },
+    {
+      "name": "OpenSearch Service",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/opensearch-service.html"
+    },
+    {
+      "name": "Oracle Database@AWS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/odb-service.html"
+    },
+    {
+      "name": "Organizations",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ao.html"
+    },
+    {
+      "name": "AWS Outposts",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/outposts_region.html"
+    },
+    {
+      "name": "AWS Payment Cryptography",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/payment-cryptography.html"
+    },
+    {
+      "name": "AWS PCS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/pcs.html"
+    },
+    {
+      "name": "Amazon Personalize",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/personalize.html"
+    },
+    {
+      "name": "Amazon Pinpoint",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/pinpoint.html"
+    },
+    {
+      "name": "Amazon Polly",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/pol.html"
+    },
+    {
+      "name": "AWS Private CA",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/pca.html"
+    },
+    {
+      "name": "Amazon Managed Service for Prometheus",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/prometheus-service.html"
+    },
+    {
+      "name": "AWS Proton",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/proton.html"
+    },
+    {
+      "name": "Amazon Q Business",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/amazonq.html"
+    },
+    {
+      "name": "Amazon Q Developer",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/amazonqdev.html"
+    },
+    {
+      "name": "Quick Setup",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/quick-setup.html"
+    },
+    {
+      "name": "AWS Quick Sight",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/quicksight.html"
+    },
+    {
+      "name": "AWS RAM",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ram.html"
+    },
+    {
+      "name": "Recycle Bin",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/rbin.html"
+    },
+    {
+      "name": "Amazon Redshift",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/redshift-service.html"
+    },
+    {
+      "name": "Amazon Rekognition",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/rekognition.html"
+    },
+    {
+      "name": "Amazon RDS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/rds-service.html"
+    },
+    {
+      "name": "AWS re:Post Private",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/repostprivate.html"
+    },
+    {
+      "name": "Resilience Hub",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/resiliencehub.html"
+    },
+    {
+      "name": "Resource Explorer",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/arex.html"
+    },
+    {
+      "name": "Resource Groups and Tagging",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/arg.html"
+    },
+    {
+      "name": "Red Hat OpenShift Service on AWS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/rosa.html"
+    },
+    {
+      "name": "Route 53",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/r53.html"
+    },
+    {
+      "name": "SageMaker AI",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html"
+    },
+    {
+      "name": "Secrets Manager",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/asm.html"
+    },
+    {
+      "name": "Security Lake",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/securitylake.html"
+    },
+    {
+      "name": "Security Hub CSPM",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/sechub.html"
+    },
+    {
+      "name": "AWS Security Incident Response",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/securityir.html"
+    },
+    {
+      "name": "Service Quotas",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/servicequotas.html"
+    },
+    {
+      "name": "AWS Serverless Application Repository",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/serverlessrepo.html"
+    },
+    {
+      "name": "AWS Service Catalog endpoints and quotas",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/servicecatalog.html"
+    },
+    {
+      "name": "Shield Advanced",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/shield.html"
+    },
+    {
+      "name": "Amazon S3",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/s3.html"
+    },
+    {
+      "name": "Amazon Glacier",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/s3glacier.html"
+    },
+    {
+      "name": "Amazon SES",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ses.html"
+    },
+    {
+      "name": "AWS Signer",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/signer.html"
+    },
+    {
+      "name": "AWS Sign-In",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/signin-service.html"
+    },
+    {
+      "name": "Amazon SimpleDB",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/sdb.html"
+    },
+    {
+      "name": "Amazon SNS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/sns.html"
+    },
+    {
+      "name": "Amazon SQS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/sqs-service.html"
+    },
+    {
+      "name": "AWS STS",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/sts.html"
+    },
+    {
+      "name": "Amazon SWF",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/swf-service.html"
+    },
+    {
+      "name": "Snow Family",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/snowball.html"
+    },
+    {
+      "name": "Step Functions",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/step-functions.html"
+    },
+    {
+      "name": "Storage Gateway",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/sg.html"
+    },
+    {
+      "name": "Support",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/awssupport.html"
+    },
+    {
+      "name": "Systems Manager",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ssm.html"
+    },
+    {
+      "name": "AWS Systems Manager for SAP",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/ssm-sap.html"
+    },
+    {
+      "name": "Amazon Textract",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/textract.html"
+    },
+    {
+      "name": "Timestream",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/timestream.html"
+    },
+    {
+      "name": "AWS TNB",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/tnb.html"
+    },
+    {
+      "name": "AWS Transform",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/aws-transform.html"
+    },
+    {
+      "name": "Amazon Transcribe",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/transcribe.html"
+    },
+    {
+      "name": "Transfer Family",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/transfer-service.html"
+    },
+    {
+      "name": "Amazon Translate",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/translate-service.html"
+    },
+    {
+      "name": "Trusted Advisor API",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/trustedadvisor-pas.html"
+    },
+    {
+      "name": "User Notifications",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/notifications.html"
+    },
+    {
+      "name": "AWS User Experience Customization",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/uxc.html"
+    },
+    {
+      "name": "Verified Access",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/verified-access-service.html"
+    },
+    {
+      "name": "Verified Permissions",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/verifiedpermissions.html"
+    },
+    {
+      "name": "Amazon VPC",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/vpc-service.html"
+    },
+    {
+      "name": "VPC Lattice",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/vpc-lattice-service.html"
+    },
+    {
+      "name": "AWS WAF",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/waf.html"
+    },
+    {
+      "name": "AWS WAF Classic",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/waf-classic.html"
+    },
+    {
+      "name": "AWS Well-Architected",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/wellarchitected.html"
+    },
+    {
+      "name": "AWS Wickr",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/wickr.html"
+    },
+    {
+      "name": "Amazon WorkMail",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/workmail.html"
+    },
+    {
+      "name": "Amazon WorkSpaces",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/wsp.html"
+    },
+    {
+      "name": "Amazon WorkSpaces Instances",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/wsp-instances.html"
+    },
+    {
+      "name": "Amazon WorkSpaces Secure Browser",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/workspacesweb.html"
+    },
+    {
+      "name": "X-Ray",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/xray.html"
+    }
+  ],
+  "lifecycle": {
+    "maintenance": [
+      {
+        "name": "AWS App Runner",
+        "announcement": "2026-03-31",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html"
+      },
+      {
+        "name": "AWS Application Discovery Service",
+        "announcement": "2025-10-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/application-discovery/latest/userguide/application-discovery-service-availability-change.html"
+      },
+      {
+        "name": "Amazon Application Recovery Controller (ARC) – Readiness Check",
+        "announcement": "2026-03-31",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/r53recovery/latest/dg/arc-readiness-availability-change.html"
+      },
+      {
+        "name": "AWS Audit Manager",
+        "announcement": "2026-03-31",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+      },
+      {
+        "name": "Amazon Bedrock Agents Classic",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      },
+      {
+        "name": "Amazon Chime SDK SIP Media Application",
+        "announcement": "2026-09-29",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/chime-sdk/latest/ag/sip-applications-maintenance-mode.html"
+      },
+      {
+        "name": "Amazon Cloud Directory",
+        "announcement": "2025-10-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/clouddirectory/latest/developerguide/cloud-directory-availability-change.html"
+      },
+      {
+        "name": "AWS Cloud9",
+        "announcement": "2024-07-25",
+        "end_of_support": null,
+        "resources": "https://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/"
+      },
+      {
+        "name": "Amazon CloudSearch",
+        "announcement": "2024-07-25",
+        "end_of_support": null,
+        "resources": "https://aws.amazon.com/blogs/big-data/transition-from-amazon-cloudsearch-to-amazon-opensearch-service/"
+      },
+      {
+        "name": "AWS CloudTrail – Lake",
+        "announcement": "2026-03-31",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html"
+      },
+      {
+        "name": "Amazon CodeCatalyst",
+        "announcement": "2025-11-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/codecatalyst/latest/userguide/migration.html"
+      },
+      {
+        "name": "Amazon CodeGuru Reviewer",
+        "announcement": "2025-10-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/codeguru/latest/reviewer-ug/codeguru-reviewer-availability-change.html"
+      },
+      {
+        "name": "Amazon Cognito Sync",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync-availability-change.html"
+      },
+      {
+        "name": "Amazon Comprehend – Topic Modeling, Event Detection, and Prompt Safety Classification",
+        "announcement": "2026-03-31",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/comprehend/latest/dg/comprehend-availability-change.html"
+      },
+      {
+        "name": "AWS Directory Service – Simple AD",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/simple-ad-availability-change.html"
+      },
+      {
+        "name": "Amazon Forecast",
+        "announcement": "2024-07-29",
+        "end_of_support": null,
+        "resources": "https://aws.amazon.com/blogs/machine-learning/transition-your-amazon-forecast-usage-to-amazon-sagemaker-canvas/"
+      },
+      {
+        "name": "Amazon Fraud Detector",
+        "announcement": "2025-10-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/frauddetector/latest/ug/frauddetector-availability-change.html"
+      },
+      {
+        "name": "Amazon FSx File Gateway",
+        "announcement": "2024-10-28",
+        "end_of_support": null,
+        "resources": "https://aws.amazon.com/blogs/storage/switch-your-file-share-access-from-amazon-fsx-file-gateway-to-amazon-fsx-for-windows-file-server/"
+      },
+      {
+        "name": "AWS Glue – Ray jobs",
+        "announcement": "2026-03-31",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/glue/latest/dg/awsglue-ray-jobs-availability-change.html"
+      },
+      {
+        "name": "AWS HealthOmics variant and annotation store",
+        "announcement": "2025-11-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"
+      },
+      {
+        "name": "AWS IoT Device Defender – Detect",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/iot-device-defender/latest/devguide/dd-detect-availability-change.html"
+      },
+      {
+        "name": "AWS IoT FleetWise",
+        "announcement": "2026-03-31",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/iotfleetwise-availability-change.html"
+      },
+      {
+        "name": "AWS IoT SiteWise Data Processing Pack",
+        "announcement": "2025-10-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/iot-sitewise/latest/userguide/iotsitewise-dpp-availability-change.html"
+      },
+      {
+        "name": "AWS IoT SiteWise Monitor",
+        "announcement": "2025-10-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html"
+      },
+      {
+        "name": "Amazon Kendra",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html"
+      },
+      {
+        "name": "AWS Mainframe Modernization – Managed Runtime Environment Experience",
+        "announcement": "2025-11-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/m2/latest/userguide/mainframe-modernization-availability-change.html"
+      },
+      {
+        "name": "AWS Mainframe Modernization – Self-Managed Experience",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/m2/latest/userguide/mainframe-modernization-availability-change.html"
+      },
+      {
+        "name": "AWS Management Console – myApplications",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/aws-myApplications-availability-change.html"
+      },
+      {
+        "name": "AWS Migration Hub",
+        "announcement": "2025-11-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
+      },
+      {
+        "name": "Amazon Monitron",
+        "announcement": "2024-10-31",
+        "end_of_support": null,
+        "resources": "https://aws.amazon.com/blogs/machine-learning/maintain-access-and-consider-alternatives-for-amazon-monitron/"
+      },
+      {
+        "name": "AWS .NET Modernization Tools",
+        "announcement": "2025-11-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/portingassistant/latest/userguide/what-is-porting-assistant.html"
+      },
+      {
+        "name": "Amazon Q Business",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qbusiness-availability-change.html"
+      },
+      {
+        "name": "Amazon Rekognition – Streaming Events and Batch Image Content Moderation",
+        "announcement": "2026-03-31",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-streaming-video-analysis-availability-change.html"
+      },
+      {
+        "name": "AWS Resource Groups – Group Lifecycle Events",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/console/ARG/latest/userguide/resource-groups-gle-availability-change.html"
+      },
+      {
+        "name": "Amazon S3 Glacier Direct",
+        "announcement": "2025-10-07",
+        "end_of_support": null,
+        "resources": "https://aws.amazon.com/solutions/guidance/data-transfer-from-amazon-s3-glacier-vaults-to-amazon-s3/"
+      },
+      {
+        "name": "Amazon S3 Glacier Select",
+        "announcement": "2024-07-25",
+        "end_of_support": null,
+        "resources": "https://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/"
+      },
+      {
+        "name": "Amazon S3 Object Lambda",
+        "announcement": "2025-11-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html"
+      },
+      {
+        "name": "Amazon S3 Select",
+        "announcement": "2024-07-25",
+        "end_of_support": null,
+        "resources": "https://aws.amazon.com/blogs/storage/how-to-optimize-querying-your-data-in-amazon-s3/"
+      },
+      {
+        "name": "Amazon SageMaker AI – A2I",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
+      },
+      {
+        "name": "Amazon SageMaker AI – Clarify",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+      },
+      {
+        "name": "Amazon SageMaker AI – Debugger",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-debugger-change.html"
+      },
+      {
+        "name": "Amazon SageMaker AI – GeoSpatial",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/sagemaker/latest/dg/geospatial.html"
+      },
+      {
+        "name": "Amazon SageMaker AI – Ground Truth",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      },
+      {
+        "name": "Amazon SageMaker AI – Model Monitor",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      },
+      {
+        "name": "Amazon SageMaker AI – Role Manager",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/sagemaker/latest/dg/role-manager-availability-change.html"
+      },
+      {
+        "name": "Amazon SageMaker AI – Studio Lab",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-lab-availability-change.html"
+      },
+      {
+        "name": "AWS Service Catalog – Application Registry",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/servicecatalog/latest/arguide/app-registry-availability-change.html"
+      },
+      {
+        "name": "Amazon Simple Notification Service (Amazon SNS) – Message Data Protection (MDP)",
+        "announcement": "2026-03-31",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html"
+      },
+      {
+        "name": "AWS Systems Manager – Application Manager",
+        "announcement": "2026-06-30",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/systems-manager/latest/userguide/application-manager-availability-change.html"
+      },
+      {
+        "name": "AWS Systems Manager Change Manager",
+        "announcement": "2025-11-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html"
+      },
+      {
+        "name": "AWS Systems Manager Incident Manager",
+        "announcement": "2025-11-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/incident-manager/latest/userguide/incident-manager-availability-change.html"
+      },
+      {
+        "name": "AWS Thinkbox Deadline 10",
+        "announcement": "2025-11-07",
+        "end_of_support": null,
+        "resources": "https://aws.amazon.com/thinkbox-deadline/"
+      },
+      {
+        "name": "Amazon Timestream for LiveAnalytics",
+        "announcement": "2025-06-20",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influxdb.html"
+      },
+      {
+        "name": "AWS Usage Report",
+        "announcement": "2025-10-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+      },
+      {
+        "name": "Amazon WorkSpaces – PCoIP Web Access",
+        "announcement": "2025-11-07",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/workspaces/latest/userguide/amazon-workspaces-web-access.html"
+      },
+      {
+        "name": "Amazon WorkSpaces Secure Browser",
+        "announcement": "2026-09-29",
+        "end_of_support": null,
+        "resources": "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/workspaces-secure-browser-maintenance-mode.html"
+      }
+    ],
+    "sunset": [
+      {
+        "name": "AWS Backint Agent for SAP ASE",
+        "announcement": "2026-09-29",
+        "end_of_support": "2027-09-29",
+        "resources": "https://docs.aws.amazon.com/sap/latest/sap-AnyDB/ase-backint-end-of-support.html"
+      },
+      {
+        "name": "Amazon DevOps Guru",
+        "announcement": "2026-09-29",
+        "end_of_support": "2027-09-29",
+        "resources": "https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html"
+      },
+      {
+        "name": "AWS Direct Connect (Shenzhen Region)",
+        "announcement": "2026-06-30",
+        "end_of_support": "2027-06-30",
+        "resources": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      },
+      {
+        "name": "AWS Infrastructure Composer",
+        "announcement": "2026-09-29",
+        "end_of_support": "2027-09-29",
+        "resources": "https://docs.aws.amazon.com/infrastructure-composer/latest/dg/composer-availability-change.html"
+      },
+      {
+        "name": "Amazon Managed Blockchain",
+        "announcement": "2026-09-29",
+        "end_of_support": "2027-09-29",
+        "resources": "https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/managed-blockchain-end-of-support.html"
+      },
+      {
+        "name": "AWS Managed Services (AMS) Advanced",
+        "announcement": "2026-06-30",
+        "end_of_support": "2027-06-30",
+        "resources": "https://docs.aws.amazon.com/managedservices/latest/userguide/SunsetPlan.html"
+      },
+      {
+        "name": "Amazon Q Developer IDE plugins",
+        "announcement": "2026-04-30",
+        "end_of_support": "2027-04-30",
+        "resources": "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/"
+      },
+      {
+        "name": "Amazon RDS Custom for Oracle",
+        "announcement": "2026-03-31",
+        "end_of_support": "2027-03-31",
+        "resources": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/RDS-Custom-for-Oracle-end-of-support.html"
+      },
+      {
+        "name": "AWS re:Post Private",
+        "announcement": "2026-06-30",
+        "end_of_support": "2027-06-30",
+        "resources": "https://docs.aws.amazon.com/repostprivate/latest/userguide/repost-private-end-of-support.html"
+      },
+      {
+        "name": "Amazon SageMaker AI – Profiler",
+        "announcement": "2026-06-30",
+        "end_of_support": "2027-06-30",
+        "resources": "https://docs.aws.amazon.com/sagemaker/latest/dg/profiler-availability-change.html"
+      },
+      {
+        "name": "AWS Service Management Connector",
+        "announcement": "2026-03-31",
+        "end_of_support": "2027-03-31",
+        "resources": "https://docs.aws.amazon.com/smc/latest/ag/smc-end-of-support.html"
+      },
+      {
+        "name": "Amazon Simple Notification Service – Email Subscriptions (China Regions)",
+        "announcement": "2026-06-30",
+        "end_of_support": "2027-06-30",
+        "resources": "https://docs.aws.amazon.com/sns/latest/dg/sns-email-subscriptions-china-availability-change.html"
+      },
+      {
+        "name": "Amazon WorkMail",
+        "announcement": "2026-03-31",
+        "end_of_support": "2027-03-31",
+        "resources": "https://docs.aws.amazon.com/workmail/latest/adminguide/workmail-end-of-support.html"
+      },
+      {
+        "name": "Amazon WorkSpaces – PCoIP",
+        "announcement": "2026-06-30",
+        "end_of_support": "2027-06-30",
+        "resources": "https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-pcoip-end-of-support.html"
+      },
+      {
+        "name": "Amazon WorkSpaces – Pool",
+        "announcement": "2026-06-30",
+        "end_of_support": "2027-06-30",
+        "resources": "https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html"
+      },
+      {
+        "name": "Amazon WorkSpaces – Thin Client",
+        "announcement": "2026-03-31",
+        "end_of_support": "2027-03-31",
+        "resources": "https://docs.aws.amazon.com/workspaces-thin-client/latest/ug/workspacesthinclient-end-of-support.html"
+      }
+    ],
+    "shutdown": [
+      {
+        "name": "AWS App Mesh",
+        "announcement": null,
+        "end_of_support": "2026-09-30",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Application Discovery Service (Discovery Connector)",
+        "announcement": null,
+        "end_of_support": "2025-11-17",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Backup Storage Service",
+        "announcement": null,
+        "end_of_support": "2024-06-12",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS BugBust",
+        "announcement": null,
+        "end_of_support": "2025-08-13",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Chime",
+        "announcement": null,
+        "end_of_support": "2026-02-20",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Chime SDK – Carrier Voice Focus",
+        "announcement": null,
+        "end_of_support": "2026-06-30",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Chime SDK – Proxy Sessions",
+        "announcement": null,
+        "end_of_support": "2026-04-07",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "CloudEndure DR – GovCloud (CEDR)",
+        "announcement": null,
+        "end_of_support": "2025-10-01",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon CloudWatch Evidently",
+        "announcement": null,
+        "end_of_support": "2025-10-17",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS CodeStar",
+        "announcement": null,
+        "end_of_support": "2024-07-25",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Connect Customer Voice ID",
+        "announcement": null,
+        "end_of_support": "2026-05-20",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Database Migration Service Fleet Advisor",
+        "announcement": null,
+        "end_of_support": "2026-05-20",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS DataSync Discovery",
+        "announcement": null,
+        "end_of_support": "2025-05-20",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS DeepComposer",
+        "announcement": null,
+        "end_of_support": "2025-09-17",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS DeepLens",
+        "announcement": null,
+        "end_of_support": "2024-01-31",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Elastic Transcoder",
+        "announcement": null,
+        "end_of_support": "2025-11-13",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Elemental MediaLive and MediaPackage – Isolated Regions",
+        "announcement": null,
+        "end_of_support": "2026-06-30",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Elemental MediaStore",
+        "announcement": null,
+        "end_of_support": "2025-11-12",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon FinSpace",
+        "announcement": null,
+        "end_of_support": "2026-10-07",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Inspector Classic",
+        "announcement": null,
+        "end_of_support": "2026-05-20",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS IoT 1-Click",
+        "announcement": null,
+        "end_of_support": "2025-01-29",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS IoT Analytics",
+        "announcement": null,
+        "end_of_support": "2025-12-15",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Fleet Hub for AWS IoT Device Management",
+        "announcement": null,
+        "end_of_support": "2025-10-18",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS IoT Events",
+        "announcement": null,
+        "end_of_support": "2026-05-20",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS IoT Greengrass V1",
+        "announcement": null,
+        "end_of_support": "2026-10-07",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS IoT RoboRunner",
+        "announcement": null,
+        "end_of_support": "2024-03-14",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS IoT Things Graph",
+        "announcement": null,
+        "end_of_support": "2022-11-09",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS IQ",
+        "announcement": null,
+        "end_of_support": "2026-05-20",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Kinesis Data Analytics for SQL",
+        "announcement": null,
+        "end_of_support": "2026-01-27",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Governed Tables in AWS Lake Formation",
+        "announcement": null,
+        "end_of_support": "2024-12-31",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Lookout for Equipment",
+        "announcement": null,
+        "end_of_support": "2026-10-07",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Lookout for Metrics",
+        "announcement": null,
+        "end_of_support": "2025-10-10",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Lookout for Vision",
+        "announcement": null,
+        "end_of_support": "2025-10-31",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Lumberyard",
+        "announcement": null,
+        "end_of_support": "2021-05-01",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Mainframe Modernization Application Testing",
+        "announcement": null,
+        "end_of_support": "2025-10-07",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Mechanical Turk",
+        "announcement": null,
+        "end_of_support": "2026-09-29",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Mobile Hub",
+        "announcement": null,
+        "end_of_support": "2021-10-31",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS NICE EnginFrame",
+        "announcement": null,
+        "end_of_support": "2025-09-25",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Nimble Studio",
+        "announcement": null,
+        "end_of_support": "2024-06-30",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS OpsWorks",
+        "announcement": null,
+        "end_of_support": "2024-05-01",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS OpsWorks for Chef Automate",
+        "announcement": null,
+        "end_of_support": "2024-05-01",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS OpsWorks for Puppet Enterprise",
+        "announcement": null,
+        "end_of_support": "2024-05-01",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS OpsWorks Stacks",
+        "announcement": null,
+        "end_of_support": "2024-05-01",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Panorama",
+        "announcement": null,
+        "end_of_support": "2026-05-20",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Pinpoint",
+        "announcement": null,
+        "end_of_support": "2026-10-30",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Private 5G",
+        "announcement": null,
+        "end_of_support": "2025-05-20",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Proton",
+        "announcement": null,
+        "end_of_support": "2026-10-07",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Quantum Ledger Database (Amazon QLDB)",
+        "announcement": null,
+        "end_of_support": "2025-07-31",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon RDS on VMware",
+        "announcement": null,
+        "end_of_support": "2022-05-01",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Rekognition Person Pathing",
+        "announcement": null,
+        "end_of_support": "2025-10-31",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS RoboMaker",
+        "announcement": null,
+        "end_of_support": "2025-09-10",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon SageMaker AI – Ground Truth Plus",
+        "announcement": null,
+        "end_of_support": "2026-06-30",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Server Migration Service",
+        "announcement": null,
+        "end_of_support": "2023-04-01",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS SimSpace Weaver",
+        "announcement": null,
+        "end_of_support": "2026-03-31",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Snowball Edge",
+        "announcement": null,
+        "end_of_support": "2025-11-12",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Snowblade",
+        "announcement": null,
+        "end_of_support": "2024-11-12",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS Snowmobile",
+        "announcement": null,
+        "end_of_support": "2024-03-14",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon Sumerian",
+        "announcement": null,
+        "end_of_support": "2023-03-01",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "AWS WAF Classic",
+        "announcement": null,
+        "end_of_support": "2026-10-07",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon WorkDocs",
+        "announcement": null,
+        "end_of_support": "2025-04-25",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon WorkLink",
+        "announcement": null,
+        "end_of_support": "2021-11-30",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      },
+      {
+        "name": "Amazon WorkSpaces Application Manager",
+        "announcement": null,
+        "end_of_support": "2023-09-01",
+        "resources": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"
+      }
+    ]
+  },
+  "reconstructed_from": {
+    "revision": "440fed5acd3cc4278e9c94a062bcef87448aee59",
+    "files": [
+      "cloud/aws/catalog.md",
+      "cloud/aws/lifecycle.md"
+    ]
+  }
+}

@@ -16,6 +16,7 @@ Cloudflareで採用した「全件の公式目録」と「編集された独自�
 | [availability-decisions.json](availability-decisions.json) | 128レコードの7次元判定データとAWS公式ソース、検証日 |
 | [availability-policy.md](availability-policy.md) | 判定の定義、180日WARN、契約条件の範囲、SSM公開パラメータのOIDC PoCと安全境界 |
 | [products-mapping.json](products-mapping.json) | 同一名称でない場合の手動確認済み別名／非同等の製品群・機能の分類 |
+| [catalog-source.json](catalog-source.json) | General Referenceの解析済み取得記録（取得日2026-11-14 UTC）。名前・URL・発表日・終了日を保存し、再描画と検証の入力にする |
 | [catalog.md](catalog.md) | General Referenceの **269件**（サービスエンドポイント/クォータ一覧）の全件採録 |
 | [lifecycle.md](lifecycle.md) | Maintenance **56件**、Sunset **16件**、Full Shutdown **62件** の公式表を全件採録 |
 | [lifecycle-unmatched.md](lifecycle-unmatched.md) | 未対応 **73 / 134件** の明示的な照合残と一次資料。マッピングは [lifecycle-mapping.json](lifecycle-mapping.json) で管理 |
@@ -81,10 +82,16 @@ Maintenance行の2025-10-07は発表日です。新規受付停止の実効日20
 
 ### General Reference・ライフサイクル
 
-- `python -m pip install beautifulsoup4`：AWS General Reference HTML解析用の依存ライブラリ。
-- `python scripts/refresh_aws_service_catalog.py`：エンドポイント・クォータとライフサイクルのAWS公式4ページを取得し、既存台帳を再生成。
-- `python scripts/check_aws_service_catalog.py`：公式参照269項目、Maintenance・Sunset・Full Shutdown、未対応台帳と個別一覧との整合性を検証。
-- GitHub Actions **Propose AWS official service catalog refresh**：手動実行でレビュー用PRを提案。提供状態や構造が変わった場合には公式根拠をレビューし、無条件に提供中とみなさない。
+- **取得・JSON保存・描画:** `python scripts/refresh_aws_service_catalog.py --refresh`。公式4ページを取得・解析し、構造・件数の下限・必須項目・重複・日付を検査してから `catalog-source.json` と4つのMarkdownを更新。HTMLは保存しません。取得時のみ `beautifulsoup4` が必要です。
+- **取得済みJSONから再描画:** `python scripts/refresh_aws_service_catalog.py --write`。AWSへの接続なしで `catalog.md`、`lifecycle.md`、`lifecycle-unmatched.md`、`coverage.md` を生成し、READMEの管理対象メタデータだけを同期します。READMEの手動説明やProducts側の取得日は上書きしません。
+- **生成物の一致検証:** `python scripts/refresh_aws_service_catalog.py --check`。保存済みJSONから生成した4文書の全バイトとREADMEの管理対象メタデータを照合。不一致は失敗し、ファイルは変更しません。`--write` と `--check` は標準ライブラリだけで動作します。
+- **HTML解析テスト:** `python -m pip install beautifulsoup4` を事前に実行し、`python scripts/test_aws_service_catalog.py`。`scripts/fixtures/aws-service-catalog/` の小さな合成HTMLと、保存済みの事実データから作る合成表で検査し、AWSの再取得はしません。
+- `python scripts/check_aws_service_catalog.py`：公式参照269項目、Maintenance・Sunset・Full Shutdown、未対応台帳と個別一覧との意味・件数の整合性を検証します。生成結果の完全一致検証と併用します。
+- GitHub Actions **Propose AWS official service catalog refresh**：`--refresh` でJSONを保存・再描画し、生成物とクラウド文書の検証を通してからレビュー用PRを提案。mainへの直接push・自動マージはしません。
+
+初期JSONはコミット済みの `catalog.md` と `lifecycle.md` から復元し、AWSへ再取得せず、269参照項目・Maintenance 56件／Sunset 16件／Full Shutdown 62件を移行しました。`reconstructed_from` に移行元コミットとファイルを記録しています。4つの生成Markdownは移行前とバイト単位で一致し、取得日は2026-11-14 UTCのままです。以後の再描画とSunsetの終了日経過判定にはJSONの `fetched_on` を使用し、実行日で変化させません。JSONには元HTMLがないため過去のHTMLの再解析はできず、解析不具合を直した場合の再取得は別の差分としてレビューします。
+
+この変更は[#27](https://github.com/KoroKumagai/knowledge/issues/27)の前半です。終了日の表示追加や[#26](https://github.com/KoroKumagai/knowledge/issues/26)の語彙変更は含めず、#27はOpenを維持します。
 
 ## 未対応項目の一次分類と提供条件の検証範囲
 

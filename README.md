@@ -15,7 +15,7 @@
 - **cloud/**  
   AWS / Azure / Google Cloud / OCI / Cloudflare のサービス整理。横断比較と各社別の一覧に加え、AWS・Cloudflareは公式カタログとの全件照合と提供状況の確認記録を収録（概要は [cloud/README.md](cloud/README.md)）
 - **scripts/**  
-  `cloud/` の台帳を生成・検証するPythonスクリプト
+  `cloud/` の台帳を生成・検証するPythonスクリプト。AWS General Referenceは保存済みJSONからネットワークなしで再描画・検証でき、HTML解析用の小さな合成テストデータも管理
 - **.github/workflows/**  
   `cloud/` の整合性チェック（CI）と、公式カタログを取得してレビュー用PRを作る手動実行のWorkflow
 

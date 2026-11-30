@@ -33,7 +33,7 @@
 - **横断比較と各社別の区別:** 2社以上で同目的のサービスが実在する場合のみ `service-comparison.md` に載せる。各社独自のものは `<provider>/services.md`。横断表へ移した製品は個別表の主表に重複させず「横断比較へ移動した項目」に記録する。
 - **掲載と利用可否は別:** 公式カタログに載っていることを GA・新規利用可能の根拠にしない。ライフサイクル（Maintenance / Sunset / Full Shutdown）は公式表に基づき、推測で再分類しない。子機能の終了を親サービスの終了として扱わない。
 - **生成物を手で編集しない:** 以下はスクリプトが生成する。元データ（JSON）またはスクリプトを直し、再生成すること。
-  - `cloud/aws/catalog.md`, `lifecycle.md`, `lifecycle-unmatched.md`, `coverage.md` … `scripts/refresh_aws_service_catalog.py`（ネットワーク取得・`beautifulsoup4` が必要）
+  - `cloud/aws/catalog.md`, `lifecycle.md`, `lifecycle-unmatched.md`, `coverage.md` … `python scripts/refresh_aws_service_catalog.py --write`（元: `catalog-source.json`。ネットワーク・追加ライブラリ不要）。`--check` で全生成物とのバイト一致を検証。公式4ページの再取得とJSON更新は `--refresh`（`beautifulsoup4` が必要）
   - `cloud/aws/products.md`, `products-coverage.md`, `products-source.json` … `scripts/refresh_aws_marketing_products.py`
   - `cloud/aws/open-items.md` … `python scripts/render_aws_open_items.py --write`（元: `open-items-classification.json`, `availability-evidence.json`）
   - `cloud/aws/availability-decisions.md` … `python scripts/check_aws_audit_decisions.py --write`（元: `availability-decisions.json`）
@@ -45,13 +45,15 @@
 
 ## 検証コマンド
 
-`cloud/` または `scripts/` を変更したら、コミット前に CI（`.github/workflows/cloud-doc-consistency.yml`）と同じ検証を実行し、すべて通ることを確認する。標準ライブラリのみで動作し、ネットワーク不要です（Python 3.12 以上）。
+`cloud/` または `scripts/` を変更したら、コミット前に CI（`.github/workflows/cloud-doc-consistency.yml`）と同じ検証を実行し、すべて通ることを確認する。JSONからの再描画・一致検証と既存検証は標準ライブラリのみで動作し、ネットワーク不要です（Python 3.12 以上）。HTML解析の回帰テストには既存の取得用依存 `beautifulsoup4` を事前に導入してください（`python -m pip install beautifulsoup4`）。テスト自体は小さな合成HTMLを使い、ネットワーク取得はしません。
 
 ```bash
 python -m py_compile scripts/*.py
 python scripts/check_cloud_consistency.py
 python scripts/check_cloudflare_catalog.py
 python scripts/test_aws_lifecycle.py
+python scripts/refresh_aws_service_catalog.py --check
+python scripts/test_aws_service_catalog.py
 python scripts/check_aws_service_catalog.py
 python scripts/check_aws_marketing_products.py
 python scripts/render_aws_open_items.py --check

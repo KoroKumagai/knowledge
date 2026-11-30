@@ -12,6 +12,7 @@ cloud/
 ├── aws/
 │   ├── README.md            # AWS公式カタログ監査概要
 │   ├── catalog.md           # エンドポイント/クォータの全件台帳
+│   ├── catalog-source.json # General Referenceの解析済み取得記録・再描画元
 │   ├── products.md          # AWS公式Products 237カードの全件
 │   ├── products-source.json # 公式API応答を正規化した取得記録
 │   ├── products-coverage.md # 237カードと269項目の相互差分

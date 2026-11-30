@@ -17,7 +17,6 @@ import re
 import sys
 from aws_lifecycle import EXPIRED_SUNSET_LABEL, LIFECYCLE_LABELS
 
-from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://docs.aws.amazon.com/general/latest/gr/"
@@ -29,9 +28,6 @@ SOURCES = {
 }
 # Source-of-truth aliases are curated and reviewed separately.
 MAPPING = json.loads((ROOT / "cloud/aws/lifecycle-mapping.json").read_text(encoding="utf-8"))
-INDEX_TO_LIFECYCLE = MAPPING["direct_service_names"]
-FEATURE_PARENT_PREFIXES = MAPPING["feature_prefixes"]
-FEATURE_PARENT_EXACT = MAPPING["feature_exact"]
 
 CURATED_MAP = {
     "AWS Organizations": "Organizations",
@@ -56,7 +52,7 @@ CURATED_MAP = {
     # not forced onto unrelated endpoints.
 }
 
-def get(url: str, fixture: Path | None, label: str) -> BeautifulSoup:
+def get(url: str, fixture: Path | None, label: str):
     if fixture is not None:
         raw = (fixture / (label + ".html")).read_bytes()
     else:
@@ -66,12 +62,22 @@ def get(url: str, fixture: Path | None, label: str) -> BeautifulSoup:
             raw = response.read()
     if len(raw) < 5000:
         raise RuntimeError(f"{label}: incomplete official source ({len(raw)} bytes)")
+    return parse_html(raw)
+
+
+def parse_html(raw):
+    # Offline JSON rendering/checking needs only the standard library.
+    try:
+        from bs4 import BeautifulSoup
+    except ImportError as error:
+        raise RuntimeError("HTML parsing needs beautifulsoup4; install it before --refresh") from error
     return BeautifulSoup(raw, "html.parser")
+
 
 def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text.replace("\u00a0", " ")).strip()
 
-def official_catalog(soup: BeautifulSoup):
+def catalog_records(soup):
     candidates = [h for h in soup.find_all(re.compile("^h[1-6]$"))
                   if clean(h.get_text(" ", strip=True)) == "Services"]
     if not candidates:
@@ -89,16 +95,9 @@ def official_catalog(soup: BeautifulSoup):
         if not name or not url.startswith("https://docs.aws.amazon.com/"):
             continue
         records.append((name, url))
-    if not 220 <= len(records) <= 500:
-        raise RuntimeError(f"Only {len(records)} endpoints; HTML structure likely changed")
-    if len(set(x[0] for x in records)) != len(records):
-        raise RuntimeError("Duplicate endpoint directory labels; manual review needed")
-    required = {"Amazon EC2", "Amazon S3", "Lambda", "Amazon RDS", "IAM"}
-    if not required.issubset({n for n, _ in records}):
-        raise RuntimeError("Unexpected AWS directory names, missing " + str(required - {n for n, _ in records}))
     return records
 
-def lifecycle(soup: BeautifulSoup, stage: str):
+def lifecycle_records(soup, stage: str):
     tables = soup.find_all("table")
     selected = next((t for t in tables if
                      "Service" in clean(t.get_text(" ", strip=True))[:200] and
@@ -111,8 +110,8 @@ def lifecycle(soup: BeautifulSoup, stage: str):
         if not cols:
             continue
         vals = [clean(c.get_text(" ", strip=True)) for c in cols]
-        if len(vals) < 2 or not vals[0]:
-            continue
+        if len(vals) < (3 if stage == "sunset" else 2) or not vals[0]:
+            raise ValueError("Incomplete lifecycle table row: " + stage)
         # Maintenance (service, announcement, resources)
         # Sunset (service, announcement, end-of-support, resources)
         # Shutdown (service, end-of-support, resources)
@@ -121,10 +120,6 @@ def lifecycle(soup: BeautifulSoup, stage: str):
         links = [urljoin(SOURCES[stage], a["href"]) for a in tr.find_all("a", href=True)]
         out.append({"name": vals[0], "stage": stage, "announcement": announced,
                     "end_of_support": ended, "resources": links[0] if links else SOURCES[stage]})
-    if len(out) < {"maintenance": 30, "sunset": 12, "shutdown": 35}[stage]:
-        raise RuntimeError(f"{stage}: suspiciously few rows: {len(out)}")
-    if len(set(r["name"] for r in out)) != len(out):
-        raise RuntimeError(stage + ": duplicated lifecycle rows")
     return out
 
 def esc(s: str) -> str:
@@ -133,13 +128,16 @@ def esc(s: str) -> str:
 def iso_date(value: str) -> str:
     if not value:
         return "—"
-    return datetime.strptime(value, "%B %d, %Y").date().isoformat()
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        return datetime.strptime(value, "%B %d, %Y").date().isoformat()
 
 
-def feature_lifecycle(index_name: str, rows):
+def feature_lifecycle(index_name: str, rows, mapping=MAPPING):
     """Only explicit service parents and an exact feature-name boundary."""
-    prefixes = [index_name] + FEATURE_PARENT_PREFIXES.get(index_name, [])
-    exact = set(FEATURE_PARENT_EXACT.get(index_name, []))
+    prefixes = [index_name] + mapping["feature_prefixes"].get(index_name, [])
+    exact = set(mapping["feature_exact"].get(index_name, []))
     return [r for r in rows if r["name"] in exact
             or any(r["name"].startswith((prefix + " – ", prefix + " - "))
                    for prefix in prefixes)]
@@ -157,29 +155,30 @@ def date_state(row, today):
         return EXPIRED_SUNSET_LABEL
     return LIFECYCLE_LABELS[stage]
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--fixture-dir", type=Path, help="HTML fixtures; only for local parser tests")
-    args = parser.parse_args()
-    today = datetime.now(timezone.utc).date()
-    pages = {key: get(url, args.fixture_dir, key) for key, url in SOURCES.items()}
-    services = official_catalog(pages["endpoints"])
-    lists = {k: lifecycle(pages[k], k) for k in ("maintenance", "sunset", "shutdown")}
-    lifecycle_rows = [r for value in lists.values() for r in value]
+def render(snapshot, root=ROOT):
+    """Return generated documents without fetching or writing anything."""
+    validate_snapshot(snapshot)
+    today = date.fromisoformat(snapshot["fetched_on"])
+    services = [(r["name"], r["url"]) for r in snapshot["services"]]
+    lists = {stage: [dict(row, stage=stage) for row in snapshot["lifecycle"][stage]]
+             for stage in STAGES}
+    lifecycle_rows = [r for stage in STAGES for r in lists[stage]]
+    mapping = json.loads((root / "cloud/aws/lifecycle-mapping.json").read_text(encoding="utf-8"))
+    outputs = {}
     for item in lifecycle_rows:
         item["state"] = date_state(item, today)
     # Preserve the complete lifecycle records including features not in the
     # endpoint directory (do not silently suppress or conflate them).
     stages = {key: {r["name"]: r for r in lst} for key, lst in lists.items()}
     def get_lifecycle(name):
-        lookup = INDEX_TO_LIFECYCLE.get(name, name)
+        lookup = mapping["direct_service_names"].get(name, name)
         for stage in ("shutdown", "sunset", "maintenance"):
             if lookup in stages[stage]:
                 return stages[stage][lookup]
         return None
 
     ids = {name for name, _ in services}
-    aws_services = (ROOT / "cloud/aws/services.md").read_text(encoding="utf-8")
+    aws_services = (root / "cloud/aws/services.md").read_text(encoding="utf-8")
     before_moves = aws_services.split("## 横断比較へ移動した項目")[0]
     curated = [clean(line.split("|")[1]) for line in before_moves.splitlines()
                if line.startswith("| ") and not line.startswith("| サービス |")]
@@ -189,8 +188,7 @@ def main():
         if original not in curated or reference not in ids:
             raise RuntimeError(f"Invalid curated manual mapping: {original} => {reference}")
 
-    out = ROOT / "cloud/aws"
-    out.mkdir(parents=True, exist_ok=True)
+    out = root / "cloud/aws"
     catalog = [
         "# AWS General Reference：エンドポイント・クォータ掲載サービス全件", "",
         f"**取得日 (UTC):** {today}  ",
@@ -209,7 +207,7 @@ def main():
         if row:
             status = f"[{row['state']}]({SOURCES[row['stage']]})"
         else:
-            sub_features = feature_lifecycle(name, lifecycle_rows)
+            sub_features = feature_lifecycle(name, lifecycle_rows, mapping)
             if sub_features:
                 stages_found = sorted({x["stage"] for x in sub_features},
                                       key=("maintenance", "sunset", "shutdown").index)
@@ -218,7 +216,7 @@ def main():
             else:
                 status = "該当記載なし（GA判定不可）"
         catalog.append(f"| {i} | {esc(name)} | [公式]({url}) | {status} |")
-    (out / "catalog.md").write_text("\n".join(catalog)+"\n",encoding="utf-8")
+    outputs[out / "catalog.md"] = "\n".join(catalog)+"\n"
 
     changes = [
         "# AWS公式ライフサイクル全件", "",
@@ -239,17 +237,17 @@ def main():
             changes.append(f"| {esc(row['name'])} | {iso_date(row['announcement'])} | "
                            f"{iso_date(row['end_of_support'])} | [公式]({row['resources']}) |")
         changes.append("")
-    (out / "lifecycle.md").write_text("\n".join(changes)+"\n",encoding="utf-8")
+    outputs[out / "lifecycle.md"] = "\n".join(changes)+"\n"
 
     # All lifecycle rows should be visible even when the official endpoints
     # directory has no parent. Matching is deliberately conservative.
     linked = set()
     for name, _ in services:
-        exact_service = INDEX_TO_LIFECYCLE.get(name, name)
+        exact_service = mapping["direct_service_names"].get(name, name)
         for key in ("maintenance", "sunset", "shutdown"):
             if exact_service in stages[key]:
                 linked.add((key, exact_service))
-        for row in feature_lifecycle(name, lifecycle_rows):
+        for row in feature_lifecycle(name, lifecycle_rows, mapping):
             linked.add((row["stage"], row["name"]))
     unmatched = [row for row in lifecycle_rows
                  if (row["stage"], row["name"]) not in linked]
@@ -269,8 +267,7 @@ def main():
         unmatched_doc.append(
             f"| {LIFECYCLE_LABELS[row['stage']]} | {esc(row['name'])} | "
             f"[AWS公式]({row['resources']}) |")
-    (out / "lifecycle-unmatched.md").write_text(
-        "\n".join(unmatched_doc)+"\n", encoding="utf-8")
+    outputs[out / "lifecycle-unmatched.md"] = "\n".join(unmatched_doc)+"\n"
 
     coverage = [
         "# AWS個別一覧と公式エンドポイント目録の対応", "",
@@ -305,61 +302,146 @@ def main():
         "",
         "これら4件は存在しないという意味ではなく、**採録基準となるAWS General Referenceの外側にある**という意味です。", ""
     ]
-    (out / "coverage.md").write_text("\n".join(coverage),encoding="utf-8")
+    outputs[out / "coverage.md"] = "\n".join(coverage)
 
-    overview = [
-        "# AWS公式サービス目録の監査", "", f"**取得日:** {today}", "",
-        "Cloudflareで採用した「全件の公式目録」と「編集された独自・横断比較」を分ける方針をAWSにも適用。", "",
-        "| ファイル | 役割 |", "|---|---|",
-        f"| [catalog.md](catalog.md) | General Referenceの **{len(services)}件**（サービスエンドポイント/クォータ一覧）の全件採録 |",
-        f"| [lifecycle.md](lifecycle.md) | Maintenance **{len(lists['maintenance'])}件**、Sunset **{len(lists['sunset'])}件**、Full Shutdown **{len(lists['shutdown'])}件** の公式表を全件採録 |",
-        f"| [lifecycle-unmatched.md](lifecycle-unmatched.md) | 未対応 **{len(unmatched)} / {len(lifecycle_rows)}件** の明示的な照合残と一次資料。マッピングは [lifecycle-mapping.json](lifecycle-mapping.json) で管理 |",
-        f"| [coverage.md](coverage.md) | 既存[個別一覧](services.md)22件と公式参照名の突合。移動済みの項目は[横断表](../service-comparison.md)で管理 |",
-        "| [services.md](services.md) | AWS独自・個別扱いの人手で編集した一覧（全製品カタログとは別） |", "",
-        "## スコープの境界", "",
-        "- **全件の範囲はGeneral Reference「Service endpoints and quotas」ページのServices節です。**",
-        "- 公式の[マーケティング用製品ページ](https://aws.amazon.com/products/)は検索と絞り込みで掲載内容が変わるため、そこにある全製品の収録を確認したものではありません。",
-        "- 製品のサブ機能・API・マーケットプレイス商品・リージョン・SKUと、エンドポイント・クォータの掲載項目は同じ粒度ではありません。",
-        "- AWSのライフサイクル表は**サービスと機能の両方**を含みます。終了日を過ぎたSunset掲載項目も、正式なFull Shutdown掲載がなければ推測で改分類しません。",
-        "- ライフサイクルの個別機能を本体に結び付ける際は、明示的な別名/完全一致/境界付き接頭辞のみを使います。未照合は別表で可視化し、製品本体の新規提供を保証しません。",
-        "- 出典に掲載されていないサービスや、新しい製品名への移行があっても、そのサービスが存在しないとは判断できません。", "",
-        "## 現行名称の注意（2026-11時点）", "",
-        "- **AWS Quick** は2026-11-09に旧Amazon Quickから改称。AWS Quick SightはそのBI機能。既存QuickSight APIと概念上別のため、公式参照表の名称を強制的に置換しません。",
-        "  [公式告知](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/)",
-        "- **Amazon Pinpoint** は2026-10-30にサポート終了。",
-        "  [AWS公式](https://docs.aws.amazon.com/pinpoint/latest/userguide/migrate.html)",
-        "- **AWS App Mesh / AWS Proton / AWS WAF Classic** は2026年にサポート終了した製品。公式目録に残っていても新規採用を推奨しません。",
-        "  [AWS公式ライフサイクル](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html)", "",
-        "## 更新手順", "",
-        "- `python -m pip install beautifulsoup4` で依存ライブラリを導入。",
-        "- `python scripts/refresh_aws_service_catalog.py` で4つのAWS公式参照ページを読み、未照合一覧を含む5つのMarkdownを再生成。",
-        "- `python scripts/check_aws_service_catalog.py` で件数・重複・ライフサイクル参照・22件対応表を検証。",
-        "- GitHub Actions `Propose AWS official service catalog refresh` の手動実行では、生成後の2本の検証を通して**レビュー用PR**を作ります。mainには直接pushしません。",
-        "- `GITHUB_TOKEN`で作られたPRでは通常のPRトリガーが起動しないため、生成Workflow内で事前に整合性を検証します。PR作成を許可するリポジトリ設定が必要です。",
-        "- 公式ページのレイアウトが変わった場合は最低件数・必須サービス名の検査で失敗させます。", "",
-        "## 次の段階", "",
-        "- マーケティング用AWS Productsの全件を別ソースで取得し、サービスエンドポイント目録と差集合を作る。",
-        "- 公式参照項目のうち独立サービス・機能・旧製品を区別し、横断表と個別一覧の分類漏れをなくす。",
-        "- 主要サービスの地域、GA、価格、契約条件を別途確認する。",""]
-    (out / "README.md").write_text("\n".join(overview).rstrip()+"\n",encoding="utf-8")
-    # Update the shared progress counter from the official snapshot rather
-    # than allowing the next monthly refresh to leave an outdated README.
-    global_path = ROOT / "cloud/README.md"
-    original = global_path.read_text(encoding="utf-8")
-    dynamic = (f"エンドポイント/クォータ参照{len(services)}項目、"
-               f"Maintenance {len(lists['maintenance'])}件、"
-               f"Sunset {len(lists['sunset'])}件、"
-               f"Full Shutdown {len(lists['shutdown'])}件")
-    updated, occurrences = re.subn(
-        r"エンドポイント/クォータ参照\d+項目、Maintenance \d+件、"
-        r"Sunset \d+件、Full Shutdown \d+件", dynamic, original)
-    if occurrences != 1:
-        raise RuntimeError("Cannot locate AWS audit counts in cloud/README.md")
-    global_path.write_text(updated,encoding="utf-8")
-    print(json.dumps({"reference": len(services),
-                      "lifecycle": {key: len(value) for key, value in lists.items()},
-                      "curated_matched": len(matched), "curated_total": len(curated)},
-                     ensure_ascii=False))
+    # README prose is maintained by hand. Update only owned metadata.
+    readme = (out / "README.md").read_text(encoding="utf-8")
+    def replace_one(text, pattern, replacement):
+        result, count = re.subn(pattern, lambda _: replacement, text)
+        if count != 1:
+            raise ValueError("Cannot locate one README metadata field: " + pattern)
+        return result
+    readme = replace_one(readme, r"General Referenceの \*\*\d+件\*\*",
+                         f"General Referenceの **{len(services)}件**")
+    readme = replace_one(readme, r"Maintenance \*\*\d+件\*\*、Sunset \*\*\d+件\*\*、Full Shutdown \*\*\d+件\*\*",
+                         f"Maintenance **{len(lists['maintenance'])}件**、Sunset **{len(lists['sunset'])}件**、Full Shutdown **{len(lists['shutdown'])}件**")
+    readme = replace_one(readme, r"未対応 \*\*\d+ / \d+件\*\*",
+                         f"未対応 **{len(unmatched)} / {len(lifecycle_rows)}件**")
+    readme = replace_one(readme, r"General Reference \*\*\d+項目\*\*",
+                         f"General Reference **{len(services)}項目**")
+    readme = replace_one(readme, r"取得記録（取得日\d{4}-\d{2}-\d{2} UTC）",
+                         f"取得記録（取得日{today} UTC）")
+    outputs[out / "README.md"] = readme
+    shared = root / "cloud/README.md"
+    outputs[shared] = replace_one(shared.read_text(encoding="utf-8"),
+                                  r"General Reference\d+項目",
+                                  f"General Reference{len(services)}項目")
+    return outputs
+
+
+STAGES = ("maintenance", "sunset", "shutdown")
+SOURCE_PATH = ROOT / "cloud/aws/catalog-source.json"
+
+
+def checked_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValueError("Expected an ISO date: " + repr(value))
+    return date.fromisoformat(value)
+
+
+def validate_snapshot(snapshot):
+    """Reject partial or malformed parsed data before any file is changed."""
+    if (not isinstance(snapshot, dict) or snapshot.get("schema_version") != 1
+            or snapshot.get("sources") != SOURCES):
+        raise ValueError("Unknown snapshot schema or official source URLs")
+    checked_date(snapshot.get("fetched_on"))
+    services = snapshot.get("services")
+    if not isinstance(services, list) or not 220 <= len(services) <= 500:
+        raise ValueError("Incomplete service directory or unexpected count")
+    names = []
+    for row in services:
+        if (not isinstance(row, dict) or set(row) != {"name", "url"} or not isinstance(row["name"], str)
+                or not row["name"] or row["name"] != clean(row["name"])
+                or not isinstance(row["url"], str)
+                or not row["url"].startswith("https://docs.aws.amazon.com/")):
+            raise ValueError("Invalid service directory row: " + repr(row))
+        names.append(row["name"])
+    if len(set(names)) != len(names):
+        raise ValueError("Duplicate endpoint directory labels")
+    if not {"Amazon EC2", "Amazon S3", "Lambda", "Amazon RDS", "IAM"}.issubset(names):
+        raise ValueError("Missing essential service directory entries")
+    groups = snapshot.get("lifecycle")
+    if not isinstance(groups, dict) or set(groups) != set(STAGES):
+        raise ValueError("Missing lifecycle stage")
+    for stage, rows in groups.items():
+        if not isinstance(rows, list) or len(rows) < {"maintenance": 30, "sunset": 12, "shutdown": 35}[stage]:
+            raise ValueError("Suspiciously few lifecycle rows: " + stage)
+        seen = set()
+        for row in rows:
+            if (not isinstance(row, dict) or set(row) != {"name", "announcement", "end_of_support", "resources"}
+                    or not isinstance(row["name"], str) or not row["name"]
+                    or row["name"] != clean(row["name"]) or row["name"] in seen
+                    or not isinstance(row["resources"], str)
+                    or not re.match(r"https://[^/\s]+/", row["resources"])):
+                raise ValueError("Invalid or duplicate lifecycle row: " + repr(row))
+            seen.add(row["name"])
+            for field in ("announcement", "end_of_support"):
+                if row[field] is not None:
+                    checked_date(row[field])
+            if stage in ("maintenance", "sunset") and row["announcement"] is None:
+                raise ValueError("Missing announcement date: " + row["name"])
+            if stage in ("sunset", "shutdown") and row["end_of_support"] is None:
+                raise ValueError("Missing support end date: " + row["name"])
+
+
+def collect(fixture_dir=None):
+    """Fetch and parse four pages; keep only normalized facts, never HTML."""
+    pages = {key: get(url, fixture_dir, key) for key, url in SOURCES.items()}
+    snapshot = {
+        "schema_version": 1,
+        "fetched_on": datetime.now(timezone.utc).date().isoformat(),
+        "sources": SOURCES.copy(),
+        "services": [{"name": name, "url": url}
+                     for name, url in catalog_records(pages["endpoints"])],
+        "lifecycle": {},
+    }
+    for stage in STAGES:
+        rows = lifecycle_records(pages[stage], stage)
+        snapshot["lifecycle"][stage] = [
+            {"name": r["name"],
+             "announcement": iso_date(r["announcement"]) if r["announcement"] else None,
+             "end_of_support": iso_date(r["end_of_support"]) if r["end_of_support"] else None,
+             "resources": r["resources"]} for r in rows]
+    validate_snapshot(snapshot)
+    return snapshot
+
+
+def apply_outputs(outputs, check=False):
+    if check:
+        mismatches = [str(path) for path, text in outputs.items()
+                      if not path.exists() or path.read_bytes() != text.encode("utf-8")]
+        if mismatches:
+            raise ValueError("Generated files differ from saved JSON; run --write:\n" + "\n".join(mismatches))
+    else:
+        for path, text in outputs.items():
+            path.write_text(text, encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--refresh", action="store_true", help="Fetch AWS pages, save JSON, then render")
+    mode.add_argument("--write", action="store_true", help="Render saved JSON without network access")
+    mode.add_argument("--check", action="store_true", help="Check generated files against saved JSON; no writes or network")
+    parser.add_argument("--source", type=Path, default=SOURCE_PATH, help="Parsed snapshot JSON")
+    parser.add_argument("--fixture-dir", type=Path, help="Full HTML fixtures for --refresh parser tests only")
+    args = parser.parse_args()
+    if args.fixture_dir is not None and not args.refresh:
+        parser.error("--fixture-dir requires --refresh")
+    try:
+        snapshot = collect(args.fixture_dir) if args.refresh else json.loads(args.source.read_text(encoding="utf-8"))
+        outputs = render(snapshot)
+        # Validate source and render all outputs before saving any changed data.
+        if args.refresh:
+            args.source.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+        apply_outputs(outputs, check=args.check)
+    except (ValueError, RuntimeError, OSError) as error:
+        print("ERROR:", error, file=sys.stderr)
+        return 1
+    print("OK:", "checked" if args.check else "rendered", len(snapshot["services"]),
+          "references; snapshot date", snapshot["fetched_on"])
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

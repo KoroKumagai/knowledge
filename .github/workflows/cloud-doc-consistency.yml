@@ -18,6 +18,8 @@ on:
       - "scripts/refresh_aws_marketing_products.py"
       - ".github/workflows/refresh-aws-marketing-products.yml"
       - "scripts/refresh_aws_service_catalog.py"
+      - "scripts/test_aws_service_catalog.py"
+      - "scripts/fixtures/aws-service-catalog/**"
       - ".github/workflows/refresh-aws-service-catalog.yml"
       - "scripts/refresh_cloudflare_directory.py"
       - ".github/workflows/refresh-cloudflare-directory.yml"
@@ -39,6 +41,8 @@ on:
       - "scripts/refresh_aws_marketing_products.py"
       - ".github/workflows/refresh-aws-marketing-products.yml"
       - "scripts/refresh_aws_service_catalog.py"
+      - "scripts/test_aws_service_catalog.py"
+      - "scripts/fixtures/aws-service-catalog/**"
       - ".github/workflows/refresh-aws-service-catalog.yml"
       - "scripts/refresh_cloudflare_directory.py"
       - ".github/workflows/refresh-cloudflare-directory.yml"
@@ -61,7 +65,7 @@ jobs:
         run: |
           python -m py_compile scripts/refresh_cloudflare_directory.py
           python -m py_compile scripts/check_cloudflare_catalog.py
-          python -m py_compile scripts/refresh_aws_service_catalog.py
+          python -m py_compile scripts/refresh_aws_service_catalog.py scripts/test_aws_service_catalog.py
           python -m py_compile scripts/check_aws_service_catalog.py
           python -m py_compile scripts/refresh_aws_marketing_products.py
           python -m py_compile scripts/check_aws_marketing_products.py
@@ -75,6 +79,12 @@ jobs:
         run: python scripts/check_cloudflare_catalog.py
       - name: Test lifecycle labels and optional support-end dates
         run: python scripts/test_aws_lifecycle.py
+      - name: Check AWS General Reference generated files without network
+        run: python scripts/refresh_aws_service_catalog.py --check
+      - name: Install existing HTML parser for offline regression tests
+        run: python -m pip install beautifulsoup4
+      - name: Test AWS directory parsing and frozen JSON rendering
+        run: python scripts/test_aws_service_catalog.py
       - name: Validate AWS General Reference and lifecycle catalogs
         run: python scripts/check_aws_service_catalog.py
       - name: Validate complete AWS marketing Products and 269-reference diff
