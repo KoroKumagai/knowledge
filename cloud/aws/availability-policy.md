@@ -18,11 +18,13 @@
 
 **Preview**は、AWS公式製品ページのPreview記載、What's NewでのPreview告知、または公式開発者ガイドのPreviewバナーで判定。対象の機能／地域／版と日時を明記します。ライフサイクルの3表にないことだけではPreviewを否定しません。
 
-料金の単価や月額はコピーペーストせず、[availability-evidence.json](availability-evidence.json)の`pricing_url`へリンク。Kinesisの**最低従量課金**と商用契約上の**事前コミットメント**は別の概念です。
+料金の単価や月額はコピーペーストせず、[availability-evidence.json](availability-evidence.json)の`pricing_url`へリンク。最低従量課金の存在だけから事前契約／コミットメントを推定しません。一方、公式資料が最低利用量へのコミットメントの有無を明示している場合は、個別の書面契約に限らず `commitment` 次元で判定します。Kinesis Data Streamsでは、[公式FAQ](https://aws.amazon.com/kinesis/data-streams/faqs/)がOn-demand Standardのアカウント単位の最低スループットコミットメント不要と、On-demand Advantageのアカウント・AWSリージョン単位の最低スループットコミットメントありを明記しています（2026-11-30確認）。容量モードごとの適用範囲を保持し、料金の数値や最低利用期間は転載せず出典を参照します。
 
 ## 再確認の期限
 
 判定済み項目の`verified_on`（YYYY-MM-DD）から**180日超**で`scripts/check_aws_audit_decisions.py`がWARN。最初は**CIを落とさず**レビューの再確認対象にします。すべて未確認の行に形式上の検証日を付けて完了扱いにはしません。
+
+**一部の次元だけを追補する場合:** 根拠JSONの `dimension_evidence` に、対象次元ごとの `status`・`finding`（確認結果と調査範囲）・`sources`・`verified_on` を記録します。判定原本の値との一致、両JSONの出典一覧への収録、未来日でないことを検証します。未再確認の次元を含む行単位の確認日は、古い根拠の期限を延長しないよう維持します。`review_date` は台帳の集計基準日で、全根拠を一括して再確認した日ではありません。
 
 ```bash
 python scripts/check_aws_audit_decisions.py --check

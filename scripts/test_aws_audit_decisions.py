@@ -2,10 +2,12 @@
 """判定表と対象外注記の整合性を検証するオフライン回帰テスト。"""
 from collections import Counter
 from copy import deepcopy
+from datetime import date, timedelta
 from pathlib import Path
 import re
 import sys
 import unittest
+from unittest.mock import patch
 
 # Allow `python -m unittest` from the repository root as well as direct execution.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -63,6 +65,41 @@ class ExclusionBreakdownTest(unittest.TestCase):
             item["status"] = dict.fromkeys(audit.DIM, "未確認")
         count = Counter({(dim, "未確認"): len(state["records"]) for dim in audit.DIM})
         self.assert_breakdown(state, count)
+
+
+class DimensionEvidenceTest(unittest.TestCase):
+    def test_partial_review_rejects_inconsistent_provenance(self):
+        for field, value, message in (
+            ("status", "対象外（ツール）", "Invalid dimension evidence"),
+            ("sources", [], "Invalid dimension evidence"),
+            ("sources", ["https://aws.amazon.com/unrelated/"], "sources not in ledgers"),
+            ("verified_on", "9999-01-01", "date in future"),
+        ):
+            with self.subTest(field=field, value=value):
+                fixture = deepcopy(audit.files())
+                fact = next(r for r in fixture[2]["records"] if r["key"] == "Amazon SimpleDB")
+                fact["dimension_evidence"]["new_customers"][field] = value
+                with patch.object(audit, "files", return_value=fixture):
+                    with self.assertRaisesRegex(ValueError, message):
+                        audit.audit()
+
+    def test_partial_review_does_not_renew_record_freshness(self):
+        # 新しい追補があっても、従来の地域・提供段階の根拠は180日超で警告する。
+        fixture = deepcopy(audit.files())
+        existing_dates = [date.fromisoformat(row["verified_on"])
+                          for records in (fixture[0]["records"], fixture[2]["records"])
+                          for row in records if row.get("verified_on")]
+        as_of = max(date.today(), max(existing_dates)) + timedelta(days=181)
+        old_date = (as_of - timedelta(days=181)).isoformat()
+        for records in (fixture[0]["records"], fixture[2]["records"]):
+            row = next(r for r in records if r["key"] == "Amazon SimpleDB")
+            row["verified_on"] = old_date
+        fact = next(r for r in fixture[2]["records"] if r["key"] == "Amazon SimpleDB")
+        for review in fact["dimension_evidence"].values():
+            review["verified_on"] = as_of.isoformat()
+        with patch.object(audit, "files", return_value=fixture):
+            _, _, stale, _ = audit.audit(as_of.isoformat())
+        self.assertIn("Amazon SimpleDB", {name for name, _ in stale})
 
 
 if __name__ == "__main__":

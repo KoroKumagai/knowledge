@@ -156,6 +156,17 @@ def audit(as_of=None):
             fact=evidence_bykey[key]
             if not fact.get("verified_on") or not fact.get("sources") or not fact.get("scope"):
                 raise ValueError("Evidence needs date/official URLs/scope "+str(key))
+            # A partial follow-up carries its own date without renewing older
+            # phase/region evidence or the record-level freshness deadline.
+            for dim, review in fact.get("dimension_evidence",{}).items():
+                if (dim not in DIM or review.get("status")!=statuses[dim]
+                    or not review.get("finding") or not review.get("verified_on")
+                    or not review.get("sources")):
+                    raise ValueError("Invalid dimension evidence: "+str(key)+" / "+dim)
+                if date.fromisoformat(review["verified_on"])>now:
+                    raise ValueError("Dimension evidence date in future: "+str(key)+" / "+dim)
+                if not set(review["sources"]).issubset(set(fact["sources"]) & set(item["sources"])):
+                    raise ValueError("Dimension evidence sources not in ledgers: "+str(key)+" / "+dim)
             if any(v=="公式記載なし" for v in statuses.values()) and not item.get("scope"):
                 raise ValueError("Not-found status requires scope "+str(key))
             confirmed.append(item["name"])

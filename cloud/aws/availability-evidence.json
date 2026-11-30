@@ -159,16 +159,64 @@
       "ga": "GA（2023-03-31 AWS公式発表）",
       "tokyo": "提供確認（公式FAQに明記）",
       "osaka": "提供確認（公式FAQに明記）",
-      "contract": "使用量に基づく課金。新規受付・別途契約・必要サポートプランは未確認",
+      "contract": "利用開始はadvanced登録または高度な機能の有効化が必要な登録方式の条件を確認。必要サポートプラン・事前契約要否・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
       "sources": [
         "https://aws.amazon.com/about-aws/whats-new/2023/03/general-availability-amazon-vpc-lattice/",
         "https://aws.amazon.com/vpc/lattice/faqs/",
-        "https://aws.amazon.com/vpc/lattice/pricing/"
+        "https://aws.amazon.com/vpc/lattice/pricing/",
+        "https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html",
+        "https://aws.amazon.com/vpc/lattice/getting-started/",
+        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
       ],
       "pricing_url": "https://aws.amazon.com/vpc/lattice/pricing/",
-      "notes": "2023-03-31 GA発表。現在のAWS公式FAQは東京・大阪の両方を提供リージョンとして列挙。料金ページに利用量課金あり。新規受付・サポート・販売チャネルの制限を否定する根拠は未確認。",
+      "notes": "GA発表とFAQの東京／大阪記載は2026-11-15の根拠を保持。新しいアカウント登録体験のVPC Lattice制限は登録方式の条件で、新規受付停止と同一視しない。 利用開始はadvanced登録または高度な機能の有効化が必要な登録方式の条件を確認。必要サポートプラン・事前契約要否・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
       "verified_on": "2026-11-15",
-      "scope": "2026-11-15時点で閲覧したAWS公式の記述。地域はサービスとエンドポイントを区別。契約条件は新規受付、プラン、事前コミットメント、販売チャネルのみ対象。"
+      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。",
+      "dimension_evidence": {
+        "new_customers": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "アカウント登録方式の公式一覧ではVPC Latticeは新しい登録体験で未対応の一覧にあり、advanced登録または高度な機能の有効化へ案内される。新規受付停止ではなく登録方式の条件として記録。実アカウント作成は未実施。",
+          "sources": [
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        },
+        "support_plan": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "上記サービス固有のFAQ・料金・利用／登録案内（取得できたページをsourcesに列挙）の本文で、サービス利用に必須のAWS Supportプラン名・契約条件は確認できなかった。有償サポート不要とは断定しない。アカウントのPaid Planとサポート契約は別。",
+          "sources": [
+            "https://aws.amazon.com/vpc/lattice/faqs/",
+            "https://aws.amazon.com/vpc/lattice/pricing/",
+            "https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html",
+            "https://aws.amazon.com/vpc/lattice/getting-started/",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        },
+        "commitment": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "料金ページはサービス・データ処理等の従量課金を説明するが、調査した料金・FAQ・概要Docs・開始案内に事前契約／コミットメント要否の明示は確認できない。従量課金だけで事前契約不要と断定しない。",
+          "sources": [
+            "https://aws.amazon.com/vpc/lattice/pricing/",
+            "https://aws.amazon.com/vpc/lattice/faqs/",
+            "https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html",
+            "https://aws.amazon.com/vpc/lattice/getting-started/"
+          ]
+        },
+        "sales_channel": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "sourcesに列挙したサービスのFAQ・料金・利用／登録案内の本文で、代理店・Marketplace・販売チャネル限定の必須条件は確認できなかった。Console／CLI／SDK／APIの利用手段は購入経路の限定条件を証明しない。他の個別契約・販売経路の存在を否定しない。",
+          "sources": [
+            "https://aws.amazon.com/vpc/lattice/faqs/",
+            "https://aws.amazon.com/vpc/lattice/pricing/",
+            "https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html",
+            "https://aws.amazon.com/vpc/lattice/getting-started/",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        }
+      }
     },
     {
       "type": "reference",
@@ -176,18 +224,63 @@
       "ga": "GA確認（AWS SLAの一般提供サービス一覧。2015-10-07にAWS公式がサービス導入を発表）",
       "tokyo": "サービス利用可能（公式Firehoseクォータでリージョン別ストリーム数を確認）",
       "osaka": "サービス利用可能（公式Firehoseクォータでリージョン別ストリーム数を確認）",
-      "contract": "公式料金ページで初期費用・事前コミットメントなしと明記。新規顧客受付・販売チャネル制限は別途未確認",
+      "contract": "AWS登録後の利用開始手順を確認。新しい登録体験ではPaid Planが必要（AWS Supportプランとは別）。公式料金は事前コミットメントなし。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
       "sources": [
         "https://aws.amazon.com/legal/service-level-agreements/",
         "https://aws.amazon.com/about-aws/whats-new/2015/10/introducing-amazon-kinesis-firehose/",
         "https://aws.amazon.com/about-aws/whats-new/2024/02/amazon-data-firehose-formerly-kinesis-data-firehose/",
         "https://docs.aws.amazon.com/firehose/latest/dev/limits.html",
-        "https://aws.amazon.com/firehose/pricing/"
+        "https://aws.amazon.com/firehose/pricing/",
+        "https://aws.amazon.com/firehose/faqs/",
+        "https://docs.aws.amazon.com/firehose/latest/dev/before-you-begin.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
       ],
       "pricing_url": "https://aws.amazon.com/firehose/pricing/",
-      "notes": "AWS SLAは有償の一般提供サービス一覧にAmazon Data Firehoseを掲載。2015-10-07の公式導入発表と2024-02-09の改称を確認。現行Firehoseクォータは東京・大阪の各リージョンについてFirehose stream数とCreateDeliveryStream時の制限を明記しており、APIエンドポイント掲載だけに依存せずサービス利用可能と判断。料金ページに初期費用・事前コミットメントなしを明記。",
+      "notes": "GA・地域は2026-11-15の根拠を保持。東京／大阪は従来のサービス固有クォータによる間接根拠で、直接資料の調査は#19。今回のPaid PlanはAWS Support契約とは別。 AWS登録後の利用開始手順を確認。新しい登録体験ではPaid Planが必要（AWS Supportプランとは別）。公式料金は事前コミットメントなし。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
       "verified_on": "2026-11-15",
-      "scope": "2026-11-15時点のAWS公式SLA、Firehose公式発表・クォータ・料金資料。地域はサービス固有クォータで東京/大阪の利用を確認し、個別ソース/宛先機能の地域差までは一般化しない。契約条件は新規受付、プラン、事前コミットメント、販売チャネルのみ対象。"
+      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。",
+      "dimension_evidence": {
+        "new_customers": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "FAQと初回設定DocsにAWS登録後の利用開始手順がある。新しい登録体験ではPaid Plan対象一覧にAmazon Data Firehoseが明記される。Paid PlanはAWSアカウントの利用プランでありAWS Supportの有償サポート契約とは区別。実申込は未検証。",
+          "sources": [
+            "https://aws.amazon.com/firehose/faqs/",
+            "https://docs.aws.amazon.com/firehose/latest/dev/before-you-begin.html",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        },
+        "support_plan": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "上記サービス固有のFAQ・料金・利用／登録案内（取得できたページをsourcesに列挙）の本文で、サービス利用に必須のAWS Supportプラン名・契約条件は確認できなかった。有償サポート不要とは断定しない。アカウントのPaid Planとサポート契約は別。",
+          "sources": [
+            "https://aws.amazon.com/firehose/faqs/",
+            "https://aws.amazon.com/firehose/pricing/",
+            "https://docs.aws.amazon.com/firehose/latest/dev/before-you-begin.html",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        },
+        "commitment": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "料金ページ冒頭に初期費用・事前コミットメントなしと明記。送信先サービスの契約や個別機能の条件に拡大しない。",
+          "sources": [
+            "https://aws.amazon.com/firehose/pricing/"
+          ]
+        },
+        "sales_channel": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "sourcesに列挙したサービスのFAQ・料金・利用／登録案内の本文で、代理店・Marketplace・販売チャネル限定の必須条件は確認できなかった。Console／CLI／SDK／APIの利用手段は購入経路の限定条件を証明しない。他の個別契約・販売経路の存在を否定しない。",
+          "sources": [
+            "https://aws.amazon.com/firehose/faqs/",
+            "https://aws.amazon.com/firehose/pricing/",
+            "https://docs.aws.amazon.com/firehose/latest/dev/before-you-begin.html",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        }
+      }
     },
     {
       "type": "reference",
@@ -195,18 +288,65 @@
       "ga": "GA確認（AWS SLAの一般提供サービス一覧。2018-04-04にAWS公式がPrivate CAの提供開始を発表）",
       "tokyo": "サービス利用可能（AWS公式が全商用リージョンでの提供を明記）",
       "osaka": "サービス利用可能（AWS公式が全商用リージョンでの提供を明記）",
-      "contract": "CAの運用・証明書発行で課金。事前契約・新規顧客受付・販売経路は未確認",
+      "contract": "AWS登録後のPrivate CA利用案内と最初のCAの試用条件を確認。必要サポートプラン・商用の事前契約要否・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
       "sources": [
         "https://aws.amazon.com/legal/service-level-agreements/",
         "https://aws.amazon.com/blogs/aws/aws-certificate-manager-launches-private-certificate-authority/",
         "https://aws.amazon.com/about-aws/whats-new/2025/07/aws-private-ca-issuing-100-million-certificates-ca/",
         "https://docs.aws.amazon.com/privateca/latest/userguide/",
-        "https://aws.amazon.com/private-ca/pricing/"
+        "https://aws.amazon.com/private-ca/pricing/",
+        "https://aws.amazon.com/private-ca/faqs/",
+        "https://docs.aws.amazon.com/privateca/latest/userguide/setup-aws.html",
+        "https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html"
       ],
       "pricing_url": "https://aws.amazon.com/private-ca/pricing/",
-      "notes": "AWS SLAは有償の一般提供サービス一覧にAWS Private Certificate Authorityを掲載。2018-04-04のAWS公式ブログはPrivate CAを「Available Now」として東京を含む提供地域を列挙。2025-07のAWS公式発表はAWS Private CAが全商用AWSリージョンで利用可能と明記しているため、東京・大阪のサービス提供を確認。個別コネクタ等の機能差は別途確認。",
+      "notes": "GA・東京／大阪は2026-11-15の根拠を保持し、個別機能やPrivateLinkの地域へ一般化しない。試用や月次課金の記載を事前契約不要の根拠にはしない。 AWS登録後のPrivate CA利用案内と最初のCAの試用条件を確認。必要サポートプラン・商用の事前契約要否・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
       "verified_on": "2026-11-15",
-      "scope": "2026-11-15時点のAWS公式SLA、提供開始ブログ、2025-07の全商用リージョン提供告知、User Guide、料金資料。製品本体のサービス提供と個別機能/PrivateLinkの対応地域を分離する。"
+      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。",
+      "dimension_evidence": {
+        "new_customers": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "setup-aws.htmlはAWS顧客でなければ登録してPrivate CAを利用するよう案内し、PricingはAWSアカウントの最初のCAの試用条件を説明する。サービス本体の開始案内の確認であり、地域・IAM・個別証明書機能や実申込の保証ではない。",
+          "sources": [
+            "https://docs.aws.amazon.com/privateca/latest/userguide/setup-aws.html",
+            "https://aws.amazon.com/private-ca/pricing/"
+          ]
+        },
+        "support_plan": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "上記サービス固有のFAQ・料金・利用／登録案内（取得できたページをsourcesに列挙）の本文で、サービス利用に必須のAWS Supportプラン名・契約条件は確認できなかった。有償サポート不要とは断定しない。アカウントのPaid Planとサポート契約は別。",
+          "sources": [
+            "https://aws.amazon.com/private-ca/faqs/",
+            "https://aws.amazon.com/private-ca/pricing/",
+            "https://docs.aws.amazon.com/privateca/latest/userguide/setup-aws.html",
+            "https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html"
+          ]
+        },
+        "commitment": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "料金ページはCA運用・証明書発行等の課金を説明する。調査したFAQ・料金・登録手順・概要Docsに商用の事前契約／コミットメントの必須・不要の明示は確認できない。月次課金や試用の存在を契約不要の証拠にしない。",
+          "sources": [
+            "https://aws.amazon.com/private-ca/faqs/",
+            "https://aws.amazon.com/private-ca/pricing/",
+            "https://docs.aws.amazon.com/privateca/latest/userguide/setup-aws.html",
+            "https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html"
+          ]
+        },
+        "sales_channel": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "sourcesに列挙したサービスのFAQ・料金・利用／登録案内の本文で、代理店・Marketplace・販売チャネル限定の必須条件は確認できなかった。Console／CLI／SDK／APIの利用手段は購入経路の限定条件を証明しない。他の個別契約・販売経路の存在を否定しない。",
+          "sources": [
+            "https://aws.amazon.com/private-ca/faqs/",
+            "https://aws.amazon.com/private-ca/pricing/",
+            "https://docs.aws.amazon.com/privateca/latest/userguide/setup-aws.html",
+            "https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html"
+          ]
+        }
+      }
     },
     {
       "type": "reference",
@@ -214,18 +354,64 @@
       "ga": "GA確認（AWS SLAの一般提供サービス一覧。旧Amazon KinesisからKinesis Streamsへの名称継承を公式発表で確認）",
       "tokyo": "サービス利用可能（現行Kinesis Data Streams公式資料で東京を確認）",
       "osaka": "サービス利用可能（現行Kinesis Data Streams公式資料で大阪を確認）",
-      "contract": "従量/プロビジョンド等の課金モード。On-demand Advantageには最低利用容量の課金あり。事前契約が必要という意味ではない",
+      "contract": "AWS登録後の利用手順を確認。新しい登録体験ではPaid Plan対象（AWS Supportとは別）。On-demand Standardはアカウント単位の最低スループットコミットメント不要、On-demand Advantageはアカウント・AWSリージョン単位の最低スループットコミットメントあり。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
       "sources": [
         "https://aws.amazon.com/legal/service-level-agreements/",
         "https://aws.amazon.com/about-aws/whats-new/2015/10/amazon-kinesis-extended-data-retention/",
         "https://aws.amazon.com/about-aws/whats-new/2026/09/kinesis/service-managed-partition-keys/",
         "https://docs.aws.amazon.com/streams/latest/dev/large-records.html",
-        "https://aws.amazon.com/kinesis/data-streams/pricing/"
+        "https://aws.amazon.com/kinesis/data-streams/pricing/",
+        "https://aws.amazon.com/kinesis/data-streams/faqs/",
+        "https://docs.aws.amazon.com/streams/latest/dev/before-you-begin.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
       ],
       "pricing_url": "https://aws.amazon.com/kinesis/data-streams/pricing/",
-      "notes": "AWS SLAは有償の一般提供サービス一覧にAmazon Kinesisを掲載。2015-10の公式発表でAmazon KinesisがAmazon Kinesis Streamsへ改称されたことを確認。2026-09のKinesis Data Streams公式発表は対象機能を全AWS商用リージョンで提供とし、現行Data Streamsの公式リージョン表にも東京・大阪を明記。APIエンドポイント掲載だけに依存せずサービス利用可能と判断。最低利用量の課金は事前契約/コミットメントと別の意味。",
+      "notes": "GA・東京／大阪は2026-11-15の根拠を保持。コミットメントはFAQの明示に基づき方式別に確認し、最低利用量の課金だけから個別の書面契約要否を推定しない。AWS登録後の利用手順を確認。新しい登録体験ではPaid Plan対象（AWS Supportとは別）。On-demand Standardはアカウント単位の最低スループットコミットメント不要、On-demand Advantageはアカウント・AWSリージョン単位の最低スループットコミットメントあり。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
       "verified_on": "2026-11-15",
-      "scope": "2026-11-15時点のAWS公式SLA、Kinesis Streams改称資料、現行Kinesis Data Streamsの全商用リージョン告知・機能リージョン表・料金資料。製品本体の存在を確認する根拠として使い、各機能が全リージョン同一とは推定しない。"
+      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。",
+      "dimension_evidence": {
+        "new_customers": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "初回設定DocsにAWS登録手順があり、アカウント登録方式の公式一覧では新しい登録体験のPaid Plan対象にKinesis Data Streamsを明記。Paid PlanはAWS Supportプランとは別。実申込は未検証。",
+          "sources": [
+            "https://docs.aws.amazon.com/streams/latest/dev/before-you-begin.html",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        },
+        "support_plan": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "上記サービス固有のFAQ・料金・利用／登録案内（取得できたページをsourcesに列挙）の本文で、サービス利用に必須のAWS Supportプラン名・契約条件は確認できなかった。有償サポート不要とは断定しない。アカウントのPaid Planとサポート契約は別。",
+          "sources": [
+            "https://aws.amazon.com/kinesis/data-streams/faqs/",
+            "https://aws.amazon.com/kinesis/data-streams/pricing/",
+            "https://docs.aws.amazon.com/streams/latest/dev/before-you-begin.html",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        },
+        "commitment": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "公式FAQに、On-demand Standardはアカウント単位の最低スループットコミットメント不要、On-demand Advantageは最低スループット利用量へのコミットメントを伴うと明記。Advantageの適用範囲はアカウント・AWSリージョン単位で、最低継続期間も公式FAQに記載されている。最低利用量の課金だけから推定せず、この明示をcommitment次元の根拠とする。個別の書面契約要否や他の容量モードへ一般化しない。数値・最低利用期間は転載せず出典を参照。",
+          "sources": [
+            "https://aws.amazon.com/kinesis/data-streams/faqs/",
+            "https://aws.amazon.com/kinesis/data-streams/pricing/",
+            "https://docs.aws.amazon.com/streams/latest/dev/before-you-begin.html"
+          ]
+        },
+        "sales_channel": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "sourcesに列挙したサービスのFAQ・料金・利用／登録案内の本文で、代理店・Marketplace・販売チャネル限定の必須条件は確認できなかった。Console／CLI／SDK／APIの利用手段は購入経路の限定条件を証明しない。他の個別契約・販売経路の存在を否定しない。",
+          "sources": [
+            "https://aws.amazon.com/kinesis/data-streams/faqs/",
+            "https://aws.amazon.com/kinesis/data-streams/pricing/",
+            "https://docs.aws.amazon.com/streams/latest/dev/before-you-begin.html",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        }
+      }
     },
     {
       "type": "reference",
@@ -233,14 +419,55 @@
       "ga": "新規ユーザー受付停止（公式Developer Guide）／既存ユーザー向けDocs継続。Full Shutdownとは断定しない",
       "tokyo": "既存顧客の利用リージョンは未確認",
       "osaka": "既存顧客の利用リージョンは未確認",
-      "contract": "新規ユーザー受付停止（公式）。旧ユーザーの継続条件・サポートプランは未確認",
+      "contract": "新規ユーザー受付停止を公式Docsで再確認。既存ユーザー向けの旧料金Docsに事前コミットメントなしと記載。必要サポートプラン・既存ユーザーの購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
       "sources": [
-        "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html"
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html",
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/accessing-amazon-machine-learning.html",
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html"
       ],
-      "pricing_url": null,
-      "notes": "公式ガイドに no longer updating / no longer accepting new users と明記。正式ライフサイクル3表未掲載をGAとみなさず、新規導入候補から除外。既存ユーザーへの利用停止やFull Shutdownは推定しない。",
+      "pricing_url": "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html",
+      "notes": "新規受付停止と更新停止は2026-11-30に公式Docsで再確認。旧料金ページのSageMakerへの転送は別サービスであり根拠不採用。料金Docsは既存ユーザー向けの更新停止済み文書で、実請求を検証したものではない。Full Shutdownは推定しない。 新規ユーザー受付停止を公式Docsで再確認。既存ユーザー向けの旧料金Docsに事前コミットメントなしと記載。必要サポートプラン・既存ユーザーの購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
       "verified_on": "2026-11-15",
-      "scope": "2026-11-15時点で閲覧したAWS公式の記述。地域はサービスとエンドポイントを区別。契約条件は新規受付、プラン、事前コミットメント、販売チャネルのみ対象。"
+      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。",
+      "dimension_evidence": {
+        "new_customers": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "サービス本体Docsに新規ユーザーを受け付けず更新もしないと明記。新規受付停止の確認で、Full Shutdownや既存ユーザーの利用停止を推定しない。",
+          "sources": [
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html"
+          ]
+        },
+        "support_plan": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "上記サービス固有のFAQ・料金・利用／登録案内（取得できたページをsourcesに列挙）の本文で、サービス利用に必須のAWS Supportプラン名・契約条件は確認できなかった。有償サポート不要とは断定しない。アカウントのPaid Planとサポート契約は別。",
+          "sources": [
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html",
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/accessing-amazon-machine-learning.html",
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html"
+          ]
+        },
+        "commitment": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "Amazon ML固有の料金Docsに事前コミットメントなしと明記。更新停止済みサービスの既存ユーザー向け文書の範囲で確認し、現行の個別契約や実請求は未検証。旧料金Web URLがSageMakerへ転送されるため転送先はAmazon MLの根拠にしない。",
+          "sources": [
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html",
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html"
+          ]
+        },
+        "sales_channel": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "sourcesに列挙したサービスのFAQ・料金・利用／登録案内の本文で、代理店・Marketplace・販売チャネル限定の必須条件は確認できなかった。Console／CLI／SDK／APIの利用手段は購入経路の限定条件を証明しない。他の個別契約・販売経路の存在を否定しない。",
+          "sources": [
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html",
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/accessing-amazon-machine-learning.html",
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/pricing.html"
+          ]
+        }
+      }
     },
     {
       "type": "reference",
@@ -248,16 +475,61 @@
       "ga": "GA・現行の新規利用条件は未確認（古いFAQでは利用開始案内あり）",
       "tokyo": "旧FAQでは東京での利用を記載。2026-11の新規提供は未確認",
       "osaka": "確認したFAQに大阪の記載なし。未提供とは判断しない",
-      "contract": "公式Pricingは最低利用料なし、FAQは事前コミットメントなしと説明。2026年現在の新規アカウント受付は未確認",
+      "contract": "新規受付は未確認を維持（FAQの開始案内・Pricingの新規顧客への言及はあるが更新日不明、実受付未検証）。FAQに事前コミットメントなしと記載。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）",
       "sources": [
         "https://aws.amazon.com/simpledb/faqs/",
         "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Endpoints.html",
-        "https://aws.amazon.com/simpledb/pricing/"
+        "https://aws.amazon.com/simpledb/pricing/",
+        "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Welcome.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
       ],
       "pricing_url": "https://aws.amazon.com/simpledb/pricing/",
-      "notes": "AWS公式FAQは『AWSアカウントがあれば利用開始可能』と記すが更新日不明で2026年の新規顧客受付保証にはならない。終了・受付停止を示す明示的な公式告知は今回の確認範囲で見つかっていない。 料金ページは最低利用料なしを明記。FAQにno commitmentsとあるが将来保証ではない。",
+      "notes": "FAQの利用開始案内とPricingの新規顧客への言及を2026-11-30に直接再取得したが、本文の更新日は不明。再取得だけで古い案内の現行適用を保証せず、新規受付は未確認を維持する。登録方式別一覧への未掲載を受付停止の証拠にしない。 新規受付は未確認を維持（FAQの開始案内・Pricingの新規顧客への言及はあるが更新日不明、実受付未検証）。FAQに事前コミットメントなしと記載。必要サポートプラン・購入経路限定条件は調査範囲内で公式記載なし（2026-11-30追補）。各次元の出典・調査範囲はdimension_evidenceを参照。",
       "verified_on": "2026-11-15",
-      "scope": "2026-11-15時点で閲覧したAWS公式の記述。地域はサービスとエンドポイントを区別。契約条件は新規受付、プラン、事前コミットメント、販売チャネルのみ対象。"
+      "scope": "提供段階と東京／大阪は2026-11-15の既存根拠を保持し、今回は再確認していない。2026-11-30追補は新規顧客受付・必要サポートプラン・事前契約・購入経路の4次元のみ。次元別の確認日・調査範囲・出典はavailability-evidence.jsonのdimension_evidenceを正とする。行単位verified_onは最古の未更新根拠の期限を延長しないため2026-11-15を維持。公式記載なしは列挙資料の本文の調査範囲内の結果であり、条件不要・不提供の断定ではない。",
+      "dimension_evidence": {
+        "new_customers": {
+          "status": "未確認",
+          "verified_on": "2026-11-30",
+          "finding": "FAQにAWSアカウント登録後の利用開始案内、Pricingに新規・既存顧客への言及がある。ただしページ更新日不明で、古い案内の2026-11-30時点の受付への適用と実申込は未検証。登録方式別一覧にSimpleDBの個別記載はなく、一覧外はadvanced登録等が必要という一般則を受付可否の確定には使わない。受付停止・受付可能のいずれも断定しない。",
+          "sources": [
+            "https://aws.amazon.com/simpledb/faqs/",
+            "https://aws.amazon.com/simpledb/pricing/",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        },
+        "support_plan": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "上記サービス固有のFAQ・料金・利用／登録案内（取得できたページをsourcesに列挙）の本文で、サービス利用に必須のAWS Supportプラン名・契約条件は確認できなかった。有償サポート不要とは断定しない。アカウントのPaid Planとサポート契約は別。",
+          "sources": [
+            "https://aws.amazon.com/simpledb/faqs/",
+            "https://aws.amazon.com/simpledb/pricing/",
+            "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Welcome.html",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        },
+        "commitment": {
+          "status": "確認済み",
+          "verified_on": "2026-11-30",
+          "finding": "FAQの請求説明に初期費用・事前コミットメントなしの記載を確認。実請求の検証や将来保証ではない。",
+          "sources": [
+            "https://aws.amazon.com/simpledb/faqs/"
+          ]
+        },
+        "sales_channel": {
+          "status": "公式記載なし",
+          "verified_on": "2026-11-30",
+          "finding": "sourcesに列挙したサービスのFAQ・料金・利用／登録案内の本文で、代理店・Marketplace・販売チャネル限定の必須条件は確認できなかった。Console／CLI／SDK／APIの利用手段は購入経路の限定条件を証明しない。他の個別契約・販売経路の存在を否定しない。",
+          "sources": [
+            "https://aws.amazon.com/simpledb/faqs/",
+            "https://aws.amazon.com/simpledb/pricing/",
+            "https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/Welcome.html",
+            "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html"
+          ]
+        }
+      }
     }
-  ]
+  ],
+  "review_date": "2026-11-30"
 }
