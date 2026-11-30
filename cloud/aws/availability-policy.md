@@ -24,6 +24,8 @@
 
 判定済み項目の`verified_on`（YYYY-MM-DD）から**180日超**で`scripts/check_aws_audit_decisions.py`がWARN。最初は**CIを落とさず**レビューの再確認対象にします。すべて未確認の行に形式上の検証日を付けて完了扱いにはしません。
 
+**一部の次元だけを追補する場合:** 根拠JSONの `dimension_evidence` に、対象次元ごとの `status`・`finding`（確認結果と調査範囲）・`sources`・`verified_on` を記録します。判定原本の値との一致、両JSONの出典一覧への収録、未来日でないことを検証します。未再確認の次元を含む行単位の確認日は、古い根拠の期限を延長しないよう維持します。`review_date` は台帳の集計基準日で、全根拠を一括して再確認した日ではありません。
+
 ```bash
 python scripts/check_aws_audit_decisions.py --check
 python scripts/check_aws_audit_decisions.py --as-of 2027-06-01

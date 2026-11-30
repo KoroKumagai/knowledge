@@ -142,7 +142,7 @@ def render():
     counts=Counter(x["kind"] for x in products+reference)
     out=[
       "# AWS未対応項目：一次分類と提供条件の検証台帳","",
-      "**基準日:** 2026-11-15 / [Products原票](products-source.json) / "
+      "**基準日:** "+evidence.get("review_date",evidence["verified_on"])+" / [Products原票](products-source.json) / "
       "[General Reference](catalog.md) / [公式ライフサイクル](lifecycle.md)","",
       "> **33カード＋95参照項目の一次分類まで完了。すべてのGA・リージョン・契約条件を検証したわけではありません。**",
       "> 一次分類は公式見出しや製品説明からの暫定判断です。独立課金サービス数・GA・契約可能性を確定しません。",

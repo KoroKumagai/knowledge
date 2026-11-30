@@ -102,6 +102,25 @@ Maintenance行の2025-10-07は発表日です。新規受付停止の実効日20
 - AWS SSMのサービス・リージョン公開パラメータは**GAや新規利用の根拠にせず**、読み取り専用OIDCの[手動Workflow](../../.github/workflows/probe-aws-ssm-regions.yml)で試験する方針。AWS側のRole未接続のため、実際のSSM取得は**未実施**です（[#17](https://github.com/KoroKumagai/knowledge/issues/17)）。
 - 第2段～第4段は親[#11](https://github.com/KoroKumagai/knowledge/issues/11)と段階別[#14](https://github.com/KoroKumagai/knowledge/issues/14)、[#15](https://github.com/KoroKumagai/knowledge/issues/15)、[#16](https://github.com/KoroKumagai/knowledge/issues/16)で続行。
 
+## 第1段の非地域条件の追補（2026-11-30）
+
+公開の公式FAQ・料金・利用開始Docsで、優先6サービスの新規受付・必要サポートプラン・事前契約・購入経路を調査しました。42判定のうち未確認は25から5へ減少（確認済み20、公式記載なし17）。残る5判定はAmazon MLとSimpleDBの東京／大阪各2判定、SimpleDBの新規受付1判定で、[#13](https://github.com/KoroKumagai/knowledge/issues/13)は継続します。
+
+| サービス | 非地域条件の主な確認結果 |
+|---|---|
+| SimpleDB | FAQの開始案内・Pricingの新規顧客への言及はあるが本文更新日不明。再取得だけでは現行の受付可否を確定せず未確認を維持。FAQに事前コミットメントなしと記載 |
+| VPC Lattice | 新しい登録体験では未対応の一覧に掲載され、advanced登録／高度な機能の有効化へ案内。新規受付停止とは区別 |
+| Firehose | AWS登録後の開始手順と、新しい登録体験のPaid Plan対象を確認。料金ページに事前コミットメントなしと明記 |
+| AWS Private CA | AWS顧客でない場合の登録手順と試用の案内を確認。試用や月次課金だけで事前契約不要とはしない |
+| Kinesis Data Streams | 初回設定手順と新しい登録体験のPaid Plan対象を確認。最低利用量の課金条件と商用の事前契約要否を区別 |
+| Amazon ML | 新規ユーザー受付停止を再確認。既存ユーザー向けの旧料金Docsに事前コミットメントなしと記載。SageMakerに転送される旧料金Web URLは根拠に使わない |
+
+いずれも必要なAWS Supportプラン名・販売チャネル限定条件は調査した資料の本文で**公式記載なし**です。条件不要の断定ではありません。Paid Planはアカウントの利用プランで、有償サポート契約とは別です。Console／CLI／SDKの利用手段を購入経路の限定条件の根拠にしていません。実アカウントの登録・申込・請求テストは未実施です。
+
+次元ごとの出典URL・調査範囲・確認日は[根拠JSON](availability-evidence.json)の `dimension_evidence` に記録しています。既存の提供段階と地域は2026-11-15の根拠を保持し、行単位の `verified_on` も維持して、部分的な追補で古い根拠の180日WARN期限を延長しません。[判定原本](availability-decisions.json)と[生成集計](availability-decisions.md)をあわせて参照してください。
+
+地域の追加調査とFirehoseの間接根拠の強化は[#19](https://github.com/KoroKumagai/knowledge/issues/19)等で継続します。今回の追補は公開ページのみを使用し、地域表の内部API・SSMの実取得は行っていません。
+
 ## 公式Products照合の残課題
 
 - 未対応33カード／General Reference側95項目は**一次分類済み・完全照合は継続中**。分類は[監査台帳](open-items.md)から確認し、独立製品・旧称・機能の差は公式根拠で確定します。**対応先未確定とAWS製品の不存在・利用不可は同義ではありません。**
